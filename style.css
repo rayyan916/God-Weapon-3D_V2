@@ -1267,3 +1267,430 @@ body.compact-hud .combo-hint {
   .stage-card .stage-thumb { height: 74px; }
   .stage-card .stage-lore { display: none; }
 }
+
+
+/* ================= v8 七俠十一兵 擴充樣式 ================= */
+.hero-grid-all {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 54vh;
+  overflow-y: auto;
+  padding-right: 4px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+}
+.hero-grid-all .select-card {
+  min-width: 0;
+  padding: 7px 9px;
+}
+.hero-grid-all .card-img-wrap {
+  width: 60px;
+  height: 82px;
+  flex-shrink: 0;
+}
+.weapon-grid-3 {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.weapon-grid-3 .select-card {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 7px;
+  min-width: 0;
+}
+.weapon-grid-3 .card-img-wrap,
+.weapon-grid-3 .compact-dual {
+  width: 72px;
+  height: 76px;
+  margin: 0 auto 4px;
+}
+.compact-dual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.compact-dual img {
+  max-height: 72px;
+  max-width: 34px;
+  object-fit: contain;
+}
+.tag-magenta {
+  background: rgba(232, 68, 255, 0.24);
+  color: #f6a6ff;
+  border: 1px solid rgba(238, 102, 255, 0.5);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+}
+.tag-crimson {
+  background: rgba(255, 62, 62, 0.24);
+  color: #ff9988;
+  border: 1px solid rgba(255, 92, 72, 0.5);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+}
+.bar.magenta i { background: linear-gradient(90deg, #b833ff, #ff8ce6); }
+.bar.crimson i { background: linear-gradient(90deg, #e82c2c, #ffaa33); }
+
+.weapon-wrap.magenta-glow { background: radial-gradient(circle, rgba(224, 72, 255, 0.28), rgba(10, 16, 24, 0.6)); }
+.weapon-wrap.crimson-glow { background: radial-gradient(circle, rgba(255, 68, 48, 0.28), rgba(10, 16, 24, 0.6)); }
+
+.weapon-label.magenta { background: rgba(224, 72, 255, 0.28); color: #f6b3ff; border-color: rgba(236, 110, 255, 0.55); }
+.weapon-label.crimson { background: rgba(255, 68, 48, 0.28); color: #ffa699; border-color: rgba(255, 96, 72, 0.55); }
+
+.btn-musou.wuwang-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #ffffff, #d946ff 55%, #4a1275);
+  border-color: #f6b3ff;
+}
+.btn-musou.wuyong-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #ffe680, #ff4522 58%, #7a1008);
+  border-color: #ffd966;
+}
+.btn-musou.henhun-theme.ready {
+  background: conic-gradient(from 45deg, #38e8ff, #ffd966, #ff5e3a, #45f08b, #b56bff, #38e8ff);
+  border-color: #ffe066;
+}
+.btn-musou.shiquan-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #e066ff, #4c1182 62%, #130421);
+  border-color: #ffd966;
+}
+
+@media (max-height: 480px) {
+  .hero-grid-all { max-height: 48vh; gap: 5px; }
+  .hero-grid-all .card-img-wrap { width: 44px; height: 58px; }
+  .hero-grid-all .card-desc { display: none; }
+  .weapon-grid-3 .card-desc { display: none; }
+  .weapon-grid-3 .card-img-wrap,
+  .weapon-grid-3 .compact-dual { width: 52px; height: 54px; }
+}
+
+
+/* ================= v8.1 手機選角／選兵器上下捲動優化 ================= */
+.select-panel {
+  overflow: hidden;
+}
+.select-panel .card-row {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y !important;
+  padding-right: 4px;
+  padding-bottom: 10px;
+}
+.select-panel .card-row * {
+  touch-action: pan-y !important;
+}
+.select-panel .card-row::-webkit-scrollbar {
+  width: 5px;
+}
+.select-panel .card-row::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 66, 0.45);
+  border-radius: 999px;
+}
+.select-panel .card-row::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+.hero-grid-all {
+  max-height: none !important;
+  align-content: start;
+}
+.hero-grid-all .select-card {
+  flex: 0 0 auto;
+}
+/* 所有兵器清單改為單欄垂直卡片列，支援上下流暢滑動，手機不擠壓、每把兵器皆可輕鬆點選 */
+.weapon-grid-3 {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px;
+}
+.weapon-grid-3 .select-card,
+#weapons-wentian .select-card,
+#weapons-yanwang .select-card,
+#weapons-xiedi .select-card,
+#weapons-luocha .select-card,
+#weapons-tiexin .select-card {
+  flex: 0 0 auto !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  text-align: left !important;
+  min-height: 82px;
+  padding: 8px 10px !important;
+}
+.weapon-grid-3 .card-img-wrap,
+.weapon-grid-3 .compact-dual {
+  width: 62px !important;
+  height: 76px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+.stage-grid {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y !important;
+}
+.stage-grid * {
+  touch-action: pan-y !important;
+}
+
+@media (max-height: 480px) {
+  .hero-grid-all {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .weapon-grid-3 .select-card,
+  #weapons-wentian .select-card,
+  #weapons-yanwang .select-card {
+    min-height: 68px;
+    padding: 6px 8px !important;
+  }
+  .weapon-grid-3 .card-img-wrap,
+  .weapon-grid-3 .compact-dual {
+    width: 48px !important;
+    height: 60px !important;
+  }
+  .weapon-grid-3 .card-desc {
+    display: block !important;
+    font-size: 10.5px;
+    line-height: 1.25;
+  }
+}
+
+
+/* ================= v8.2 三步驟左右分欄（選角 → 選神兵 → 選地域） ================= */
+.wizard-split {
+  position: relative;
+  z-index: 4;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px max(16px, env(safe-area-inset-right)) 6px max(16px, env(safe-area-inset-left));
+  overflow: hidden;
+}
+.wizard-list-pane,
+.wizard-preview-pane {
+  background: var(--panel);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.pane-hint {
+  font-size: 11px;
+  color: rgba(245, 197, 66, 0.85);
+  margin-bottom: 6px;
+  letter-spacing: 0.6px;
+  flex-shrink: 0;
+}
+.wizard-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y !important;
+  padding-right: 4px;
+  padding-bottom: 12px;
+}
+.wizard-list * {
+  touch-action: pan-y !important;
+}
+.wizard-list::-webkit-scrollbar {
+  width: 5px;
+}
+.wizard-list::-webkit-scrollbar-thumb {
+  background: rgba(245, 197, 66, 0.5);
+  border-radius: 999px;
+}
+.wizard-item {
+  flex: 0 0 auto;
+  background: rgba(18, 30, 44, 0.86);
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 9px 11px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.wizard-item:active {
+  transform: scale(0.985);
+}
+.wizard-item.selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(245, 197, 66, 0.34);
+  background: linear-gradient(135deg, rgba(46, 56, 76, 0.96), rgba(16, 26, 42, 0.96));
+}
+.wizard-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+.wizard-item-name {
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff6dc;
+}
+.wizard-item-sub {
+  font-size: 11.5px;
+  color: rgba(214, 232, 245, 0.88);
+  line-height: 1.35;
+}
+.wizard-item .stat-bars {
+  margin-top: 5px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+}
+.wizard-preview-pane {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.preview-visual {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 55%, rgba(56, 232, 255, 0.14), rgba(8, 14, 24, 0.72) 72%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  overflow: hidden;
+}
+.preview-visual img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.65));
+}
+.preview-visual.weapon-visual img:not(.hidden) {
+  max-width: 46%;
+}
+.preview-visual.weapon-visual img.single-weapon {
+  max-width: 88% !important;
+}
+.preview-visual.stage-visual {
+  padding: 0;
+}
+.preview-visual.stage-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+}
+.preview-meta {
+  flex-shrink: 0;
+  width: 100%;
+  background: rgba(10, 18, 28, 0.72);
+  border-radius: 10px;
+  padding: 8px 10px;
+  border: 1px solid rgba(245, 197, 66, 0.22);
+}
+.preview-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.preview-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold);
+}
+.preview-desc {
+  font-size: 11.5px;
+  color: rgba(226, 238, 248, 0.92);
+  line-height: 1.38;
+  margin: 0 0 5px;
+}
+.preview-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.preview-pills span {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.stage-preview-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: rgba(215, 232, 245, 0.9);
+}
+
+@media (max-height: 480px) {
+  .wizard-split {
+    gap: 8px;
+    padding: 5px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+  }
+  .wizard-list-pane,
+  .wizard-preview-pane {
+    padding: 6px 8px;
+  }
+  .wizard-item {
+    padding: 7px 9px;
+  }
+  .wizard-item-name {
+    font-size: 13px;
+  }
+  .preview-meta {
+    padding: 5px 8px;
+  }
+  .preview-name {
+    font-size: 13.5px;
+  }
+  .preview-desc {
+    font-size: 10.5px;
+    margin-bottom: 3px;
+  }
+}
+
+
+/* ================= v9 九俠十三兵・六域無雙 擴充樣式 ================= */
+.stage-diff.fortress { background: linear-gradient(135deg, #b83324, #d9821e); color: #fff5df; }
+.stage-diff.demon    { background: linear-gradient(135deg, #7c1fa2, #d42a5a); color: #ffe8ff; }
+.stage-diff.immortal { background: linear-gradient(135deg, #1b8a82, #e0a82e); color: #fffbe6; }
+
+.weapon-label.rainbow {
+  background: linear-gradient(90deg, rgba(255,90,90,0.3), rgba(255,220,80,0.3), rgba(80,240,180,0.3), rgba(160,110,255,0.3));
+  color: #fffbe0;
+  border-color: rgba(255, 224, 120, 0.65);
+}
+.weapon-label.thunder {
+  background: rgba(56, 188, 255, 0.28);
+  color: #a8f0ff;
+  border-color: rgba(88, 220, 255, 0.6);
+}
+.btn-musou.wusetianjing-theme.ready {
+  background: conic-gradient(from 0deg, #ff4d4d, #ffd966, #45f08b, #38e8ff, #c952ff, #ff4d4d);
+  border-color: #ffffff;
+}
+.btn-musou.xiehuang-theme.ready {
+  background: radial-gradient(circle at 30% 30%, #fff6b3, #ffd23f 48%, #1d5d8c);
+  border-color: #ffe680;
+}

@@ -12,8 +12,8 @@
 (() => {
   "use strict";
 
-  const SAVE_KEY = "shenbing_musou_save_v7";
-  const LEGACY_SAVE_KEY = "shenbing_musou_save_v5";
+  const SAVE_KEY = "shenbing_musou_save_v9";
+  const LEGACY_SAVE_KEY = "shenbing_musou_save_v8";
   const WORLD_W = 3200;
   const WORLD_D = 1400;
 
@@ -35,7 +35,7 @@
     document.addEventListener("touchend", (e) => {
       const now = Date.now();
       const inBattle = !!e.target.closest("#screen-battle");
-      const isMenuBtn = !!e.target.closest("button") && !e.target.closest(".ctrl-btn");
+      const isMenuBtn = (!!e.target.closest("button, .select-card, .stage-card, .wizard-item")) && !e.target.closest(".ctrl-btn");
       if (now - lastTouchEnd <= 320 && (inBattle || !isMenuBtn)) {
         e.preventDefault();
       }
@@ -384,7 +384,149 @@
     mh_croc: "assets/mh_croc.png",
     mh_owl: "assets/mh_owl.png",
     mh_frog: "assets/mh_frog.png",
-    mh_tribesman: "assets/mh_tribesman.png"
+    mh_tribesman: "assets/mh_tribesman.png",
+    // v8 新增：四把新兵器
+    weapon_wuwang: "assets/weapon_wuwang.png",
+    weapon_henhun: "assets/weapon_henhun.png",
+    weapon_dihen: "assets/weapon_dihen.png",
+    weapon_shiquan: "assets/weapon_shiquan.png",
+    // v8 新增：三位新主角立繪與受擊倒地
+    portrait_tiexin: "assets/portrait_tiexin.png",
+    portrait_wuyong: "assets/portrait_wuyong.png",
+    portrait_taiping: "assets/portrait_taiping.png",
+    tiexin_hurt: "assets/tiexin_hurt.png",
+    tiexin_ko: "assets/tiexin_ko.png",
+    wuyong_hurt: "assets/wuyong_hurt.png",
+    wuyong_ko: "assets/wuyong_ko.png",
+    taiping_hurt: "assets/taiping_hurt.png",
+    taiping_ko: "assets/taiping_ko.png",
+    tiexin_idle: "assets/tiexin_idle.png",
+    tiexin_run: "assets/tiexin_run.png",
+    tiexin_jump: "assets/tiexin_jump.png",
+    tiexin_guard: "assets/tiexin_guard.png",
+    tiexin_light: "assets/tiexin_light.png",
+    tiexin_heavy: "assets/tiexin_heavy.png",
+    tiexin_combo: "assets/tiexin_combo.png",
+    tiexin_musou: "assets/tiexin_musou.png",
+    wuyong_hh_idle: "assets/wuyong_hh_idle.png",
+    wuyong_hh_run: "assets/wuyong_hh_run.png",
+    wuyong_hh_jump: "assets/wuyong_hh_jump.png",
+    wuyong_hh_guard: "assets/wuyong_hh_guard.png",
+    wuyong_hh_light: "assets/wuyong_hh_light.png",
+    wuyong_hh_heavy: "assets/wuyong_hh_heavy.png",
+    wuyong_hh_combo: "assets/wuyong_hh_combo.png",
+    wuyong_hh_musou: "assets/wuyong_hh_musou.png",
+    wuyong_sh_idle: "assets/wuyong_sh_idle.png",
+    wuyong_sh_run: "assets/wuyong_sh_run.png",
+    wuyong_sh_jump: "assets/wuyong_sh_jump.png",
+    wuyong_sh_guard: "assets/wuyong_sh_guard.png",
+    wuyong_sh_light: "assets/wuyong_sh_light.png",
+    wuyong_sh_heavy: "assets/wuyong_sh_heavy.png",
+    wuyong_sh_combo: "assets/wuyong_sh_combo.png",
+    wuyong_sh_musou: "assets/wuyong_sh_musou.png",
+    wuyong_dh_idle: "assets/wuyong_dh_idle.png",
+    wuyong_dh_run: "assets/wuyong_dh_run.png",
+    wuyong_dh_jump: "assets/wuyong_dh_jump.png",
+    wuyong_dh_guard: "assets/wuyong_dh_guard.png",
+    wuyong_dh_light: "assets/wuyong_dh_light.png",
+    wuyong_dh_heavy: "assets/wuyong_dh_heavy.png",
+    wuyong_dh_combo: "assets/wuyong_dh_combo.png",
+    wuyong_dh_musou: "assets/wuyong_dh_musou.png",
+    taiping_tj_idle: "assets/taiping_tj_idle.png",
+    taiping_tj_run: "assets/taiping_tj_run.png",
+    taiping_tj_jump: "assets/taiping_tj_jump.png",
+    taiping_tj_guard: "assets/taiping_tj_guard.png",
+    taiping_tj_light: "assets/taiping_tj_light.png",
+    taiping_tj_heavy: "assets/taiping_tj_heavy.png",
+    taiping_tj_combo: "assets/taiping_tj_combo.png",
+    taiping_tj_musou: "assets/taiping_tj_musou.png",
+    taiping_dual_idle: "assets/taiping_dual_idle.png",
+    taiping_dual_run: "assets/taiping_dual_run.png",
+    taiping_dual_jump: "assets/taiping_dual_jump.png",
+    taiping_dual_guard: "assets/taiping_dual_guard.png",
+    taiping_dual_light: "assets/taiping_dual_light.png",
+    taiping_dual_heavy: "assets/taiping_dual_heavy.png",
+    taiping_dual_musou1: "assets/taiping_dual_musou1.png",
+    taiping_dual_musou2: "assets/taiping_dual_musou2.png",
+    taiping_sq_idle: "assets/taiping_sq_idle.png",
+    taiping_sq_run: "assets/taiping_sq_run.png",
+    taiping_sq_jump: "assets/taiping_sq_jump.png",
+    taiping_sq_guard: "assets/taiping_sq_guard.png",
+    taiping_sq_light: "assets/taiping_sq_light.png",
+    taiping_sq_heavy: "assets/taiping_sq_heavy.png",
+    taiping_sq_combo: "assets/taiping_sq_combo.png",
+    taiping_sq_musou: "assets/taiping_sq_musou.png",
+    // v9 新增：五色天晶、邪皇、豪傑、東方問世
+    weapon_wusetianjing: "assets/weapon_wusetianjing.png",
+    weapon_xiehuang: "assets/weapon_xiehuang.png",
+    portrait_haojie: "assets/portrait_haojie.png",
+    portrait_wenshi: "assets/portrait_wenshi.png",
+    haojie_hurt: "assets/haojie_hurt.png",
+    haojie_ko: "assets/haojie_ko.png",
+    wenshi_hurt: "assets/wenshi_hurt.png",
+    wenshi_ko: "assets/wenshi_ko.png",
+    // v9 新增：三大新地域背景
+    bg_tiandimeng: "assets/bg_tiandimeng.jpg",
+    bg_yaomeng: "assets/bg_yaomeng.jpg",
+    bg_tianbigao: "assets/bg_tianbigao.jpg",
+    haojie_idle: "assets/haojie_idle.png",
+    haojie_run: "assets/haojie_run.png",
+    haojie_jump: "assets/haojie_jump.png",
+    haojie_guard: "assets/haojie_guard.png",
+    haojie_light: "assets/haojie_light.png",
+    haojie_heavy: "assets/haojie_heavy.png",
+    haojie_combo: "assets/haojie_combo.png",
+    haojie_musou: "assets/haojie_musou.png",
+    wenshi_idle: "assets/wenshi_idle.png",
+    wenshi_run: "assets/wenshi_run.png",
+    wenshi_jump: "assets/wenshi_jump.png",
+    wenshi_guard: "assets/wenshi_guard.png",
+    wenshi_light: "assets/wenshi_light.png",
+    wenshi_heavy: "assets/wenshi_heavy.png",
+    wenshi_combo: "assets/wenshi_combo.png",
+    wenshi_musou: "assets/wenshi_musou.png",
+    tdmz_idle: "assets/tdmz_idle.png",
+    tdmz_charge: "assets/tdmz_charge.png",
+    tdmz_light: "assets/tdmz_light.png",
+    tdmz_heavy: "assets/tdmz_heavy.png",
+    tdmz_special: "assets/tdmz_special.png",
+    tdmz_guard: "assets/tdmz_guard.png",
+    tdmz_hurt: "assets/tdmz_hurt.png",
+    tdmz_ko: "assets/tdmz_ko.png",
+    jiuqiansui_idle: "assets/jiuqiansui_idle.png",
+    jiuqiansui_charge: "assets/jiuqiansui_charge.png",
+    jiuqiansui_light: "assets/jiuqiansui_light.png",
+    jiuqiansui_heavy: "assets/jiuqiansui_heavy.png",
+    jiuqiansui_special: "assets/jiuqiansui_special.png",
+    jiuqiansui_guard: "assets/jiuqiansui_guard.png",
+    jiuqiansui_hurt: "assets/jiuqiansui_hurt.png",
+    jiuqiansui_ko: "assets/jiuqiansui_ko.png",
+    kuaihuo_idle: "assets/kuaihuo_idle.png",
+    kuaihuo_charge: "assets/kuaihuo_charge.png",
+    kuaihuo_light: "assets/kuaihuo_light.png",
+    kuaihuo_heavy: "assets/kuaihuo_heavy.png",
+    kuaihuo_special: "assets/kuaihuo_special.png",
+    kuaihuo_guard: "assets/kuaihuo_guard.png",
+    kuaihuo_hurt: "assets/kuaihuo_hurt.png",
+    kuaihuo_ko: "assets/kuaihuo_ko.png",
+    tdm_taibao: "assets/tdm_taibao.png",
+    tdm_jinjia: "assets/tdm_jinjia.png",
+    tdm_panguan: "assets/tdm_panguan.png",
+    tdm_feima: "assets/tdm_feima.png",
+    tdm_xuezong: "assets/tdm_xuezong.png",
+    tdm_yaoshi: "assets/tdm_yaoshi.png",
+    ym_jiulie: "assets/ym_jiulie.png",
+    ym_miejue: "assets/ym_miejue.png",
+    ym_huyuan: "assets/ym_huyuan.png",
+    ym_wuyin: "assets/ym_wuyin.png",
+    ym_yaohou: "assets/ym_yaohou.png",
+    ym_heixin: "assets/ym_heixin.png",
+    kh_rishen: "assets/kh_rishen.png",
+    kh_yueshen: "assets/kh_yueshen.png",
+    kh_dajun: "assets/kh_dajun.png",
+    kh_feijun: "assets/kh_feijun.png",
+    kh_qishi: "assets/kh_qishi.png",
+    kh_bingjun: "assets/kh_bingjun.png"
   };
 
   const IMG = {};
@@ -530,6 +672,117 @@
         { key: "shaman",    name: "巫毒祭師",     troop: "弓兵", img: "mh_shaman",    hp: 150, speed: 120, dmg: 36, range: 450, h: 148, color: "#4de6c2", isRanged: true, projColor: "#6bffb8" },
         { key: "frog",      name: "涎毒蛙",       troop: "弓兵", img: "mh_frog",      hp: 160, speed: 130, dmg: 34, range: 420, h: 132, color: "#8ee63b", isRanged: true, projColor: "#9eff42" }
       ]
+    },
+    tiandimeng: {
+      id: "tiandimeng",
+      name: "天地盟總壇",
+      bgKey: "bg_tiandimeng",
+      floorColors: ["rgba(22, 14, 12, 0.0)", "rgba(38, 22, 16, 0.45)", "rgba(34, 24, 20, 0.64)", "rgba(16, 12, 12, 0.84)"],
+      gridColor: "rgba(245, 178, 72, 0.16)",
+      borderColor: "rgba(232, 142, 62, 0.4)",
+      pillarColors: ["#6e3b2c", "#472318", "#24100b", "#8a4c38"],
+      zoneStroke: "rgba(255, 172, 72, 0.38)",
+      torchGlow: ["rgba(255, 240, 160, 0.96)", "rgba(255, 120, 36, 0.78)", "rgba(200, 42, 12, 0)"],
+      zones: [
+        { id: "entry",   name: "臨海山門", x: 380,  y: 1050, r: 340 },
+        { id: "guard",   name: "近衛演武場", x: 820,  y: 420,  r: 360 },
+        { id: "court",   name: "刑法審判台", x: 1600, y: 740,  r: 380 },
+        { id: "hall",    name: "總務雪廊", x: 2220, y: 1120, r: 360 },
+        { id: "throne",  name: "天地霸殿", x: 2780, y: 420,  r: 420, isBoss: true }
+      ],
+      boss: {
+        id: "tdmz",
+        name: "天地盟主",
+        title: "金甲天神・天地盟主",
+        maxHp: 5400,
+        prefix: "tdmz",
+        phase2Title: "天地盟主・雷火霸氣爆發！",
+        phase2Sub: "金甲雷霆震動天地盟總壇，內務府精銳全軍壓境！",
+        slashColor: "#ffaa24",
+        fireNova: true
+      },
+      enemies: [
+        { key: "taibao",  name: "蓋世太保", troop: "步兵", img: "tdm_taibao",  hp: 245, speed: 138, dmg: 52, range: 112, h: 162, color: "#ffd24d" },
+        { key: "jinjia",  name: "金甲近衛", troop: "步兵", img: "tdm_jinjia",  hp: 185, speed: 132, dmg: 42, range: 106, h: 150, color: "#f0a838" },
+        { key: "panguan", name: "鐵面判官", troop: "步兵", img: "tdm_panguan", hp: 225, speed: 146, dmg: 50, range: 105, h: 154, color: "#6ef2ff" },
+        { key: "feima",   name: "飛馬密尉", troop: "騎兵", img: "tdm_feima",   hp: 175, speed: 260, dmg: 46, range: 104, h: 150, color: "#d6b078", isRush: true },
+        { key: "xuezong", name: "雪總管",   troop: "弓兵", img: "tdm_xuezong", hp: 205, speed: 132, dmg: 44, range: 460, h: 152, color: "#b8f4ff", isRanged: true, projColor: "#8ceeff" },
+        { key: "yaoshi",  name: "藥石靈",   troop: "弓兵", img: "tdm_yaoshi",  hp: 165, speed: 122, dmg: 38, range: 440, h: 144, color: "#88e65c", isRanged: true, projColor: "#7dff66" }
+      ]
+    },
+    yaomeng: {
+      id: "yaomeng",
+      name: "妖盟總壇",
+      bgKey: "bg_yaomeng",
+      floorColors: ["rgba(26, 10, 22, 0.0)", "rgba(44, 16, 36, 0.46)", "rgba(38, 14, 30, 0.66)", "rgba(18, 6, 16, 0.85)"],
+      gridColor: "rgba(232, 118, 255, 0.16)",
+      borderColor: "rgba(255, 128, 88, 0.42)",
+      pillarColors: ["#5e2948", "#3d182f", "#1c0a16", "#7a355e"],
+      zoneStroke: "rgba(232, 118, 255, 0.4)",
+      torchGlow: ["rgba(255, 210, 255, 0.96)", "rgba(218, 72, 255, 0.78)", "rgba(128, 16, 180, 0)"],
+      zones: [
+        { id: "entry",   name: "陰山懸橋", x: 380,  y: 1050, r: 340 },
+        { id: "gate",    name: "三公邪關", x: 820,  y: 420,  r: 360 },
+        { id: "palace",  name: "逆天毒宮", x: 1600, y: 740,  r: 380 },
+        { id: "forge",   name: "火雲妖堡", x: 2220, y: 1120, r: 360 },
+        { id: "throne",  name: "聖盟邪殿", x: 2780, y: 420,  r: 420, isBoss: true }
+      ],
+      boss: {
+        id: "jiuqiansui",
+        name: "妖盟盟主・九千歲",
+        title: "蓋世無敵・九千歲",
+        maxHp: 6000,
+        prefix: "jiuqiansui",
+        phase2Title: "九千歲・紫龍雷邪爆發！",
+        phase2Sub: "妖盟聖主引動九天紫雷魔龍，聖盟三公四帥傾巢而出！",
+        slashColor: "#d946ff",
+        fireNova: true
+      },
+      enemies: [
+        { key: "jiulie",  name: "九烈神君", troop: "步兵", img: "ym_jiulie",  hp: 265, speed: 126, dmg: 56, range: 112, h: 166, color: "#c4d4e6" },
+        { key: "miejue",  name: "滅絕公",   troop: "步兵", img: "ym_miejue",  hp: 235, speed: 145, dmg: 52, range: 110, h: 156, color: "#b56bff" },
+        { key: "huyuan",  name: "虎垣公",   troop: "步兵", img: "ym_huyuan",  hp: 215, speed: 142, dmg: 48, range: 104, h: 150, color: "#ff9933" },
+        { key: "wuyin",   name: "舞陰公",   troop: "騎兵", img: "ym_wuyin",   hp: 195, speed: 265, dmg: 48, range: 108, h: 148, color: "#f0b866", isRush: true },
+        { key: "yaohou",  name: "東聖妖后", troop: "弓兵", img: "ym_yaohou",  hp: 210, speed: 130, dmg: 46, range: 470, h: 156, color: "#ffe066", isRanged: true, projColor: "#e67aff" },
+        { key: "heixin",  name: "黑心老妖", troop: "弓兵", img: "ym_heixin",  hp: 190, speed: 125, dmg: 42, range: 455, h: 148, color: "#52f08b", isRanged: true, projColor: "#52ff88" }
+      ]
+    },
+    tianbigao: {
+      id: "tianbigao",
+      name: "樂域天比高",
+      bgKey: "bg_tianbigao",
+      floorColors: ["rgba(14, 24, 26, 0.0)", "rgba(24, 38, 40, 0.42)", "rgba(28, 36, 36, 0.60)", "rgba(14, 20, 22, 0.80)"],
+      gridColor: "rgba(132, 238, 212, 0.18)",
+      borderColor: "rgba(245, 206, 98, 0.42)",
+      pillarColors: ["#5a6e66", "#394a44", "#1b2622", "#789186"],
+      zoneStroke: "rgba(255, 220, 110, 0.42)",
+      torchGlow: ["rgba(255, 250, 195, 0.96)", "rgba(110, 245, 205, 0.72)", "rgba(45, 190, 160, 0)"],
+      zones: [
+        { id: "entry",   name: "東海島門", x: 380,  y: 1050, r: 340 },
+        { id: "gate",    name: "日月生死門", x: 820,  y: 420,  r: 360 },
+        { id: "valley",  name: "梅谷奇陣", x: 1600, y: 740,  r: 380 },
+        { id: "pavilion",name: "雲海仙閣", x: 2220, y: 1120, r: 360 },
+        { id: "throne",  name: "天比高絕頂", x: 2780, y: 420,  r: 420, isBoss: true }
+      ],
+      boss: {
+        id: "kuaihuo",
+        name: "快活神仙",
+        title: "樂域至尊・快活神仙",
+        maxHp: 6600,
+        prefix: "kuaihuo",
+        phase2Title: "快活神仙・逍遙御風極境！",
+        phase2Sub: "天比高雲海翻湧，快活神仙全力催動無上仙氣！",
+        slashColor: "#ffe066",
+        fireNova: true
+      },
+      enemies: [
+        { key: "rishen",  name: "日門神",   troop: "步兵", img: "kh_rishen",  hp: 260, speed: 138, dmg: 54, range: 118, h: 160, color: "#ff9933" },
+        { key: "yueshen", name: "月門神",   troop: "步兵", img: "kh_yueshen", hp: 255, speed: 140, dmg: 54, range: 116, h: 158, color: "#ffe680" },
+        { key: "dajun",   name: "梅谷大俊", troop: "步兵", img: "kh_dajun",   hp: 230, speed: 135, dmg: 48, range: 102, h: 152, color: "#c97aff" },
+        { key: "feijun",  name: "梅谷飛俊", troop: "騎兵", img: "kh_feijun",  hp: 195, speed: 270, dmg: 50, range: 106, h: 148, color: "#68e678", isRush: true },
+        { key: "qishi",   name: "樂域奇士", troop: "弓兵", img: "kh_qishi",   hp: 205, speed: 132, dmg: 46, range: 470, h: 152, color: "#ffe066", isRanged: true, projColor: "#ffe066" },
+        { key: "bingjun", name: "梅谷冰俊", troop: "弓兵", img: "kh_bingjun", hp: 185, speed: 128, dmg: 44, range: 455, h: 136, color: "#7ceeff", isRanged: true, projColor: "#6ef4ff" }
+      ]
     }
   };
 
@@ -537,14 +790,20 @@
     wentian: { name: "南宮問天", portrait: "assets/portrait_wentian.png", maxHp: 1000, speedBonus: 0,  defaultWeapon: "tianjing" },
     xiedi:   { name: "玄天邪帝", portrait: "assets/portrait_xiedi.png",   maxHp: 1100, speedBonus: 20, defaultWeapon: "dual_xiedi" },
     yanwang: { name: "天地盟主・燕王", portrait: "assets/portrait_yanwang.png", maxHp: 1120, speedBonus: 14, defaultWeapon: "hupo" },
-    luocha:  { name: "大羅剎宗宗主",   portrait: "assets/portrait_luocha.png",  maxHp: 1220, speedBonus: 8,  defaultWeapon: "shihun" }
+    luocha:  { name: "大羅剎宗宗主",   portrait: "assets/portrait_luocha.png",  maxHp: 1220, speedBonus: 8,  defaultWeapon: "shihun" },
+    tiexin:  { name: "南宮鐵心",       portrait: "assets/portrait_tiexin.png",  maxHp: 1080, speedBonus: 26, defaultWeapon: "wuwang" },
+    wuyong:  { name: "武勇",           portrait: "assets/portrait_wuyong.png",  maxHp: 1200, speedBonus: 14, defaultWeapon: "shihun" },
+    taiping: { name: "南宮太平",       portrait: "assets/portrait_taiping.png", maxHp: 1180, speedBonus: 22, defaultWeapon: "tianjing" },
+    haojie:  { name: "豪傑",           portrait: "assets/portrait_haojie.png",  maxHp: 1200, speedBonus: 24, defaultWeapon: "wusetianjing" },
+    wenshi:  { name: "東方問世",       portrait: "assets/portrait_wenshi.png",  maxHp: 1160, speedBonus: 22, defaultWeapon: "xiehuang" }
   };
 
   // ================= 5. DOM 與選角狀態 =================
   const $ = (id) => document.getElementById(id);
   const screens = {
     title: $("screen-title"),
-    select: $("screen-select"),
+    hero: $("screen-select-hero"),
+    weapon: $("screen-select-weapon"),
     stage: $("screen-stage"),
     battle: $("screen-battle")
   };
@@ -559,39 +818,342 @@
     stageId: "senluo"     // "senluo" | "baihuo"
   };
 
-  function updateSelectionUI() {
-    ["wentian", "xiedi", "yanwang", "luocha"].forEach((hid) => {
-      const el = $(`card-hero-${hid}`);
-      if (el) el.classList.toggle("selected", selection.heroId === hid);
-      const wBox = $(`weapons-${hid}`);
-      if (wBox) wBox.classList.toggle("hidden", selection.heroId !== hid);
-    });
+  const HERO_CATALOG = [
+    {
+      id: "wentian", name: "南宮問天", tag: "武林盟主", tagCls: "tag-gold", barCls: "",
+      portrait: "assets/portrait_wentian.png",
+      desc: "正氣凜然的南宮世家少主，攻守均衡，可選天神兵「天晶」或醫毒神兵「神農尺」。",
+      stats: [["武力", 92], ["身法", 88], ["續戰", 94], ["破防", 90]],
+      weapons: ["tianjing", "shennong"]
+    },
+    {
+      id: "xiedi", name: "玄天邪帝", tag: "雙兵魔尊", tagCls: "tag-purple", barCls: "purple",
+      portrait: "assets/portrait_xiedi.png",
+      desc: "雙手同持「星宿劫＋疚瘋」，兼備減速與精神攻擊，獨享雙必殺技「斷風雲／滅紅塵」！",
+      stats: [["武力", 97], ["身法", 95], ["控場", 98], ["爆發", 96]],
+      weapons: ["dual_xiedi"]
+    },
+    {
+      id: "yanwang", name: "天地盟主・燕王", tag: "霸氣盟主", tagCls: "tag-orange", barCls: "orange",
+      portrait: "assets/portrait_yanwang.png",
+      desc: "雄霸天下的盟主，可任選嗜血魔刀「虎魄（至尊功）」或聚怪神兵「十方俱滅（十方奇招）」。",
+      stats: [["武力", 96], ["氣勁", 95], ["暴擊", 94], ["控場", 92]],
+      weapons: ["hupo", "shifang"]
+    },
+    {
+      id: "luocha", name: "大羅剎宗宗主", tag: "西域霸主", tagCls: "tag-violet", barCls: "violet",
+      portrait: "assets/portrait_luocha.png",
+      desc: "西域武林第一強者，揮舞變形魔兵「噬魂（長棍／三節棍）」，必殺「三界滅絕」橫掃全場！",
+      stats: [["破壞", 99], ["距離", 97], ["氣槽", 96], ["體力", 98]],
+      weapons: ["shihun"]
+    },
+    {
+      id: "tiexin", name: "南宮鐵心", tag: "劍皇異魔", tagCls: "tag-magenta", barCls: "magenta",
+      portrait: "assets/portrait_tiexin.png",
+      desc: "異魔化的絕世劍手，手持魔劍「無妄」，極速無視格擋高暴擊，必殺「鋒芒傲世」！",
+      stats: [["身法", 98], ["破防", 96], ["暴擊", 97], ["連斬", 95]],
+      weapons: ["wuwang"]
+    },
+    {
+      id: "wuyong", name: "武勇", tag: "超神戰將", tagCls: "tag-crimson", barCls: "crimson",
+      portrait: "assets/portrait_wuyong.png",
+      desc: "剛猛無匹的戰神，可自由切換「噬魂」、「超神兵恨魂（地脈・力限）」與烈焰魔刀「帝恨」！",
+      stats: [["武力", 98], ["霸體", 96], ["範圍", 97], ["火傷", 94]],
+      weapons: ["shihun", "henhun", "dihen"]
+    },
+    {
+      id: "taiping", name: "南宮太平", tag: "天魔少主", tagCls: "tag-gold", barCls: "purple",
+      portrait: "assets/portrait_taiping.png",
+      desc: "集問天與邪帝之大成！可任選「天晶」、「星宿劫＋疚瘋雙持」或集十珠異能的「十全魔兵」！",
+      stats: [["全能", 99], ["異能", 99], ["身法", 96], ["爆發", 98]],
+      weapons: ["tianjing", "dual_xiedi", "shiquan"]
+    },
+    {
+      id: "haojie", name: "豪傑", tag: "五色劍豪", tagCls: "tag-cyan", barCls: "",
+      portrait: "assets/portrait_haojie.png",
+      desc: "破繭重組、脫俗超凡的絕代劍豪，手持「五色天晶」，必殺「豪傑劍・英雄訣」萬兵匯聚！",
+      stats: [["劍術", 98], ["身法", 97], ["晶能", 98], ["續戰", 95]],
+      weapons: ["wusetianjing"]
+    },
+    {
+      id: "wenshi", name: "東方問世", tag: "心劍傳人", tagCls: "tag-gold", barCls: "orange",
+      portrait: "assets/portrait_wenshi.png",
+      desc: "身負家傳絕學心劍與妖兵「邪皇」，吸雷吞電、呼風喚雨，必殺「心仁－劍皇訣」！",
+      stats: [["劍氣", 99], ["雷電", 97], ["控場", 96], ["爆發", 98]],
+      weapons: ["xiehuang"]
+    }
+  ];
 
-    if (selection.heroId === "wentian") {
-      $("weapon-panel-title").textContent = "配戴神兵（南宮問天可選）";
-      if (selection.weaponId !== "tianjing" && selection.weaponId !== "shennong") selection.weaponId = "tianjing";
-      $("card-wpn-tianjing").classList.toggle("selected", selection.weaponId === "tianjing");
-      $("card-wpn-shennong").classList.toggle("selected", selection.weaponId === "shennong");
-    } else if (selection.heroId === "xiedi") {
-      $("weapon-panel-title").textContent = "雙持魔兵（玄天邪帝專屬）";
-      selection.weaponId = "dual_xiedi";
-    } else if (selection.heroId === "yanwang") {
-      $("weapon-panel-title").textContent = "配戴神兵魔兵（天地盟主・燕王可選）";
-      if (selection.weaponId !== "hupo" && selection.weaponId !== "shifang") selection.weaponId = "hupo";
-      $("card-wpn-hupo").classList.toggle("selected", selection.weaponId === "hupo");
-      $("card-wpn-shifang").classList.toggle("selected", selection.weaponId === "shifang");
-    } else if (selection.heroId === "luocha") {
-      $("weapon-panel-title").textContent = "變形魔兵（大羅剎宗宗主專屬）";
-      selection.weaponId = "shihun";
+  const WEAPON_CATALOG = {
+    tianjing: {
+      name: "天晶（聖劍）", tag: "天神兵", tagCls: "tag-cyan",
+      img: "assets/weapon_tianjing.png",
+      short: "高攻大範圍破防 ｜ 必殺：光耀眾生",
+      desc: "正氣天神兵，高威力大範圍破防斬擊！必殺技「天晶劍訣・光耀眾生」持續 15 秒青金劍氣狂斬。",
+      pills: [["⚔ 高威力破防", "pill-cyan"], ["⚡ 光耀眾生", "pill-gold"]]
+    },
+    shennong: {
+      name: "神農尺", tag: "醫毒神兵", tagCls: "tag-green",
+      img: "assets/weapon_shennong.png",
+      short: "劇毒扣血＋命中回血＋主動回春 ｜ 必殺：逍遙無極",
+      desc: "攻擊令敵人「劇毒」扣血並吸取回血，附專屬主動技「🌿神農回春」立即補 HP！必殺技「逍遙無極」。",
+      pills: [["💚 補充HP＋主動回春", "pill-green"], ["☠ 劇毒持續扣血", "pill-poison"], ["☯ 逍遙無極", "pill-gold"]]
+    },
+    dual_xiedi: {
+      name: "星宿劫（劍）＋ 疚瘋（刀）", tag: "雙持雙必殺", tagCls: "tag-purple",
+      img: "assets/weapon_xingxiu.png", img2: "assets/weapon_jiufeng.png",
+      short: "時滯減速 55%＋無視格擋精神攻擊 ｜ 雙必殺：斷風雲／滅紅塵",
+      desc: "右手「星宿劫」令敵人移速與攻速減慢 55%；左手「疚瘋」無視格擋發動精神攻擊！集滿氣槽可二選一發動「紛紛擾擾斷風雲」或「蕭蕭殺殺滅紅塵」。",
+      pills: [["⏳ 星宿劫減速", "pill-gold"], ["🌀 疚瘋精神攻擊", "pill-purple"], ["⚡ 雙必殺技", "pill-crimson"]]
+    },
+    hupo: {
+      name: "虎魄（魔刀）", tag: "暴擊吸血", tagCls: "tag-orange",
+      img: "assets/weapon_hupo.png",
+      short: "暴擊增傷＋重擊吸血 ｜ 必殺：至尊功",
+      desc: "30% 機率觸發虎魄暴擊增傷，重擊與連技吸取 HP！必殺技「至尊功」同時爆發純陰玄氣（冰藍）與烈陽剛氣（金紅）雙渦流狂斬 15 秒。",
+      pills: [["💥 暴擊增傷＋吸血", "pill-orange"], ["🔥 至尊功（陰陽雙氣）", "pill-gold"]]
+    },
+    shifang: {
+      name: "十方俱滅", tag: "乾坤聚怪", tagCls: "tag-teal",
+      img: "assets/weapon_shifang.png",
+      short: "重攻旋風牽引聚怪 ｜ 必殺：十方奇招",
+      desc: "乾坤八卦氣場，重攻與連技捲起旋風牽引聚怪！必殺技「十方奇招」召喚青藍龍捲風並甩出高速旋轉十方俱滅 15 秒。",
+      pills: [["🌪 旋風牽引聚怪", "pill-teal"], ["☯ 十方奇招", "pill-cyan"]]
+    },
+    shihun: {
+      name: "噬魂（長棍／三節棍）", tag: "變形魔兵", tagCls: "tag-violet",
+      img: "assets/weapon_shihun.png",
+      short: "三節棍超長距離＋快速吸取無雙 ｜ 宗主：三界滅絕／武勇：一人之下",
+      desc: "待機與輕攻為長棍，重攻與連技自動展開「三節棍」獲得超長距離甩擊並快速吸取無雙氣槽！大羅剎宗主必殺「三界滅絕」，武勇必殺「一人之下」。",
+      pills: [["⛓ 三節棍超長距", "pill-purple"], ["⚡ 命中快吸無雙", "pill-green"], ["🌈 霸道專屬必殺", "pill-rainbow"]]
+    },
+    wuwang: {
+      name: "無妄（魔劍）", tag: "破防暴擊", tagCls: "tag-magenta",
+      img: "assets/weapon_wuwang.png",
+      short: "極速無視格擋高暴擊 ｜ 必殺：鋒芒傲世",
+      desc: "攻速極快、全攻擊無視格擋且具高暴擊！必殺技「鋒芒傲世」釋放紫白放射劍芒橫掃貫穿全場 15 秒。",
+      pills: [["⚔ 無視格擋破防", "pill-purple"], ["✦ 鋒芒傲世", "pill-gold"]]
+    },
+    henhun: {
+      name: "恨魂（超神兵巨鐮）", tag: "超神兵", tagCls: "tag-crimson",
+      img: "assets/weapon_henhun.png",
+      short: "超大範圍巨鐮破防 ｜ 必殺：地脈・力限",
+      desc: "超神兵巨鐮擁有超大橫掃與重劈範圍！必殺技「地脈・力限」轟出七彩地脈渦流巨鑽貫穿敵陣 15 秒。",
+      pills: [["🌀 超大範圍巨鐮", "pill-orange"], ["🌈 地脈・力限", "pill-rainbow"]]
+    },
+    dihen: {
+      name: "帝恨（烈焰魔刀）", tag: "火燒異能", tagCls: "tag-orange",
+      img: "assets/weapon_dihen.png",
+      short: "全攻擊附帶🔥火燒灼燒扣血 ｜ 必殺：一人之下",
+      desc: "烈焰魔刀，所有攻擊皆令敵人陷入「🔥火燒灼燒」持續扣血！必殺技「一人之下」爆發烈焰火柱與全場灼燒震波 15 秒。",
+      pills: [["🔥 火燒灼燒扣血", "pill-orange"], ["💥 一人之下（烈焰）", "pill-gold"]]
+    },
+    shiquan: {
+      name: "十全魔兵", tag: "十珠全異能", tagCls: "tag-violet",
+      img: "assets/weapon_shiquan.png",
+      short: "集十珠之力（毒／緩／燒／瘋全觸發） ｜ 必殺：魔無神",
+      desc: "融匯十顆魔珠之能，攻擊無視格擋並隨機觸發劇毒、減速、灼燒與精神錯亂！必殺技「魔無神」引爆十彩魔珠連轟全場 15 秒。",
+      pills: [["🔮 十珠全異常狀態", "pill-rainbow"], ["👁 魔無神", "pill-purple"]]
+    },
+    wusetianjing: {
+      name: "五色天晶", tag: "五彩神兵", tagCls: "tag-cyan",
+      img: "assets/weapon_wusetianjing.png",
+      short: "五色晶能破防＋隨機減速／灼燒／回血 ｜ 必殺：豪傑劍・英雄訣",
+      desc: "匯聚青、紫、紅、黃、藍五色晶石之威，攻擊無視格擋並觸發五色異能！必殺技「豪傑劍・英雄訣」捲起萬兵之氣狂嵐橫掃全場 15 秒。",
+      pills: [["💎 五色晶能破防", "pill-rainbow"], ["⚔ 豪傑劍・英雄訣", "pill-gold"]]
+    },
+    xiehuang: {
+      name: "邪皇（妖兵）", tag: "吸雷吞電", tagCls: "tag-gold",
+      img: "assets/weapon_xiehuang.png",
+      short: "吸雷吞電減速＋雷擊增傷 ｜ 必殺：心仁－劍皇訣",
+      desc: "烏金煉製的絕世妖兵，能吸雷吞電、奪火捕風，攻擊附帶雷電減速與破防！必殺技「心仁－劍皇訣」引爆漫天金黃劍絲風暴 15 秒。",
+      pills: [["⚡ 吸雷吞電減速", "pill-cyan"], ["✦ 心仁－劍皇訣", "pill-gold"]]
+    }
+  };
+
+  const STAGE_LIST_META = [
+    {
+      id: "senluo", name: "森羅絕域", diff: "第一關", diffCls: "",
+      img: "assets/bg_senluo.jpg",
+      lore: "陰森地下魔窟，天魔星使「凶閻王」率喜怒無常與八大妖兵把守五大據點。",
+      bossTxt: "凶閻王（狼牙棒地面戰・3500 HP）",
+      armyTxt: "喜怒無常・黑寡婦・虎妖・鷹妖・穿山甲妖・蜈蚣妖・獅魚妖"
+    },
+    {
+      id: "baihuo", name: "拜火山莊", diff: "第二關・煉獄", diffCls: "fire",
+      img: "assets/bg_baihuo.jpg",
+      lore: "熔岩滾滾的火山魔城，天尊使「炎神」坐鎮烈焰聖壇，拜火教惡將四面圍殺！",
+      bossTxt: "炎神（巨型鐮刀・焚天烈焰・4200 HP）",
+      armyTxt: "毒紫微・惡貪狼・妖天空・凶破軍・辣天魁・陰驛馬・狠陀羅"
+    },
+    {
+      id: "manhuang", name: "蠻荒", diff: "第三關・異域", diffCls: "wild",
+      img: "assets/bg_manhuang.jpg",
+      lore: "原始巨木叢林與古老祭壇，手持虎魄重光的霸主「牛郎」率八大獸人部落大軍鎮守！",
+      bossTxt: "牛郎（虎魄重光・天地稱皇・4800 HP）",
+      armyTxt: "剛拳獅王・巨臂猩王・尖角牛・獠牙鱷・銳眼鷹・巫毒祭師・涎毒蛙"
+    },
+    {
+      id: "tiandimeng", name: "天地盟總壇", diff: "第四關・要塞", diffCls: "fortress",
+      img: "assets/bg_tiandimeng.jpg",
+      lore: "背海環山、關卡重重的巨大要塞！金甲天神「天地盟主」坐鎮霸殿，內務府兩司四部高手雲集。",
+      bossTxt: "天地盟主（雷火金甲霸體・5400 HP）",
+      armyTxt: "蓋世太保・金甲近衛・鐵面判官・飛馬密尉・雪總管・藥石靈"
+    },
+    {
+      id: "yaomeng", name: "妖盟總壇", diff: "第五關・邪域", diffCls: "demon",
+      img: "assets/bg_yaomeng.jpg",
+      lore: "陰山絕域雷電交加，中原第一邪惡組織聖盟總壇，蓋世無敵「九千歲」率雙后三公四帥把守！",
+      bossTxt: "妖盟盟主・九千歲（紫龍雷邪劍・6000 HP）",
+      armyTxt: "九烈神君・滅絕公・虎垣公・舞陰公・東聖妖后・黑心老妖"
+    },
+    {
+      id: "tianbigao", name: "樂域天比高", diff: "第六關・終極", diffCls: "immortal",
+      img: "assets/bg_tianbigao.jpg",
+      lore: "三面環海的千丈孤峰仙境，神祕至尊「快活神仙」坐鎮雲海絕頂，日月門神與梅谷怪傑鎮守山門！",
+      bossTxt: "快活神仙（無上仙氣御風・6600 HP）",
+      armyTxt: "日門神・月門神・梅谷大俊・梅谷飛俊・樂域奇士・梅谷冰俊"
+    }
+  ];
+
+  function renderHeroStepUI() {
+    const listEl = $("hero-list-container");
+    const curHero = HERO_CATALOG.find((h) => h.id === selection.heroId) || HERO_CATALOG[0];
+    selection.heroId = curHero.id;
+    if (!curHero.weapons.includes(selection.weaponId)) {
+      selection.weaponId = curHero.weapons[0];
     }
 
-    ["senluo", "baihuo", "manhuang"].forEach((sid) => {
-      const el = $(`card-stage-${sid}`);
-      if (el) el.classList.toggle("selected", selection.stageId === sid);
+    listEl.innerHTML = "";
+    HERO_CATALOG.forEach((h) => {
+      const item = document.createElement("div");
+      item.className = "wizard-item" + (h.id === selection.heroId ? " selected" : "");
+      const barsHtml = h.stats.map(([lbl, val]) =>
+        `<div class="stat-line"><span>${lbl}</span><div class="bar ${h.barCls}"><i style="width:${val}%"></i></div></div>`
+      ).join("");
+      item.innerHTML = `
+        <div class="wizard-item-top">
+          <span class="wizard-item-name">${h.name}</span>
+          <span class="${h.tagCls}">${h.tag}</span>
+        </div>
+        <div class="stat-bars">${barsHtml}</div>
+      `;
+      item.addEventListener("click", () => {
+        selection.heroId = h.id;
+        if (!h.weapons.includes(selection.weaponId)) selection.weaponId = h.weapons[0];
+        updateSelectionUI();
+      });
+      listEl.appendChild(item);
     });
-    const stCfg = STAGE_CONFIGS[selection.stageId] || STAGE_CONFIGS.senluo;
-    $("btn-launch-battle").textContent = `⚔ 踏入${stCfg.name}・開戰！`;
-    $("stage-menu-bg").style.backgroundImage = `url("assets/${stCfg.bgKey}.jpg")`;
+
+    $("hero-preview-img").src = curHero.portrait;
+    $("hero-preview-name").textContent = curHero.name;
+    const tagEl = $("hero-preview-tag");
+    tagEl.textContent = curHero.tag;
+    tagEl.className = curHero.tagCls;
+    $("hero-preview-desc").textContent = curHero.desc;
+    $("hero-preview-weapons").innerHTML = curHero.weapons
+      .map((wid) => `<span class="pill-gold">⚔ ${(WEAPON_CATALOG[wid] || {}).name || wid}</span>`)
+      .join("");
+  }
+
+  function renderWeaponStepUI() {
+    const curHero = HERO_CATALOG.find((h) => h.id === selection.heroId) || HERO_CATALOG[0];
+    if (!curHero.weapons.includes(selection.weaponId)) {
+      selection.weaponId = curHero.weapons[0];
+    }
+    $("weapon-screen-title").textContent = `選擇神兵（${curHero.name}可用）`;
+
+    const listEl = $("weapon-list-container");
+    listEl.innerHTML = "";
+    curHero.weapons.forEach((wid) => {
+      const w = WEAPON_CATALOG[wid];
+      if (!w) return;
+      const item = document.createElement("div");
+      item.className = "wizard-item" + (wid === selection.weaponId ? " selected" : "");
+      let shortTxt = w.short;
+      if (wid === "shihun") {
+        shortTxt = curHero.id === "wuyong"
+          ? "長棍／三節棍變形＋快吸無雙 ｜ 必殺：一人之下"
+          : "長棍／三節棍變形＋快吸無雙 ｜ 必殺：三界滅絕";
+      }
+      item.innerHTML = `
+        <div class="wizard-item-top">
+          <span class="wizard-item-name">${w.name}</span>
+          <span class="${w.tagCls}">${w.tag}</span>
+        </div>
+        <div class="wizard-item-sub">${shortTxt}</div>
+      `;
+      item.addEventListener("click", () => {
+        selection.weaponId = wid;
+        renderWeaponStepUI();
+      });
+      listEl.appendChild(item);
+    });
+
+    const curW = WEAPON_CATALOG[selection.weaponId] || WEAPON_CATALOG.tianjing;
+    const img1 = $("weapon-preview-img");
+    const img2 = $("weapon-preview-img2");
+    img1.src = curW.img;
+    if (curW.img2) {
+      img2.src = curW.img2;
+      img2.classList.remove("hidden");
+      img1.classList.remove("single-weapon");
+    } else {
+      img2.classList.add("hidden");
+      img1.classList.add("single-weapon");
+    }
+    $("weapon-preview-name").textContent = curW.name;
+    const wTag = $("weapon-preview-tag");
+    wTag.textContent = curW.tag;
+    wTag.className = curW.tagCls;
+    $("weapon-preview-desc").textContent = curW.desc;
+    $("weapon-preview-tags").innerHTML = curW.pills
+      .map(([txt, cls]) => `<span class="${cls}">${txt}</span>`)
+      .join("");
+  }
+
+  function renderStageStepUI() {
+    const listEl = $("stage-list-container");
+    const curS = STAGE_LIST_META.find((s) => s.id === selection.stageId) || STAGE_LIST_META[0];
+    selection.stageId = curS.id;
+
+    listEl.innerHTML = "";
+    STAGE_LIST_META.forEach((s) => {
+      const item = document.createElement("div");
+      item.className = "wizard-item" + (s.id === selection.stageId ? " selected" : "");
+      item.innerHTML = `
+        <div class="wizard-item-top">
+          <span class="wizard-item-name">${s.name}</span>
+          <span class="stage-diff ${s.diffCls}">${s.diff}</span>
+        </div>
+        <div class="wizard-item-sub">領主 Boss：${s.bossTxt}</div>
+      `;
+      item.addEventListener("click", () => {
+        selection.stageId = s.id;
+        renderStageStepUI();
+      });
+      listEl.appendChild(item);
+    });
+
+    $("stage-preview-img").src = curS.img;
+    $("stage-preview-name").textContent = curS.name;
+    const dEl = $("stage-preview-diff");
+    dEl.textContent = curS.diff;
+    dEl.className = `stage-diff ${curS.diffCls}`;
+    $("stage-preview-lore").textContent = curS.lore;
+    $("stage-preview-meta").innerHTML = `
+      <span><strong>領主 Boss：</strong>${curS.bossTxt}</span>
+      <span><strong>守軍配置：</strong>${curS.armyTxt}</span>
+    `;
+    $("btn-launch-battle").textContent = `⚔ 踏入${curS.name}・開戰！`;
+    $("stage-menu-bg").style.backgroundImage = `url("${curS.img}")`;
+  }
+
+  function updateSelectionUI() {
+    renderHeroStepUI();
+    renderWeaponStepUI();
+    renderStageStepUI();
   }
 
   // ================= 6. 響應式縮放系統 =================
@@ -732,6 +1294,8 @@
       // 負面狀態（劇毒、時滯減速、精神錯亂）
       poisonTimer: 0,
       poisonTick: 0,
+      burnTimer: 0,
+      burnTick: 0,
       slowTimer: 0,
       psychicTimer: 0,
       psychicTick: 0
@@ -786,6 +1350,8 @@
       // 武器異常狀態
       poisonTimer: 0,
       poisonTick: 0,
+      burnTimer: 0,
+      burnTick: 0,
       slowTimer: 0,
       psychicTimer: 0,
       psychicTick: 0,
@@ -958,7 +1524,7 @@
     }
 
     if (action === "musou1" || action === "musou2") {
-      const mType = (action === "musou2" && state.heroId === "xiedi") ? 2 : 1;
+      const mType = (action === "musou2" && state.weaponId === "dual_xiedi") ? 2 : 1;
       if (h.musou >= h.maxMusou && h.musouActiveTimer <= 0) {
         activateMusou(mType);
       } else if (h.musouActiveTimer <= 0) {
@@ -977,11 +1543,16 @@
       h.comboStep = h.comboWindow > 0 ? Math.min(2, h.comboStep + 1) : 1;
       h.comboWindow = 0.85;
       SFX.slash();
-      const arcColor = state.heroId === "xiedi" ? "#ffd24d"
+      const arcColor = state.weaponId === "dual_xiedi" ? "#ffd24d"
         : (state.weaponId === "shennong" ? "#45f08b"
         : (state.weaponId === "hupo" ? "#ff8826"
         : (state.weaponId === "shifang" ? "#5cf2e8"
-        : (state.weaponId === "shihun" ? "#b86bff" : "#42ecff"))));
+        : (state.weaponId === "shihun" ? "#b86bff"
+        : (state.weaponId === "wuwang" ? "#f266ff"
+        : (state.weaponId === "henhun" || state.weaponId === "dihen" ? "#ff5224"
+        : (state.weaponId === "shiquan" ? "#c952ff"
+        : (state.weaponId === "wusetianjing" ? "#45f0ff"
+        : (state.weaponId === "xiehuang" ? "#ffd94d" : "#42ecff")))))))));
       spawnSlashArc(h.x + h.facing * 55, h.y, h.z + 55, h.facing, 118, arcColor, 0.18);
       updateComboHint();
       return;
@@ -999,7 +1570,7 @@
         h.vx = h.facing * 420;
         SFX.combo();
         triggerShake(0.22, 9);
-        if (state.heroId === "xiedi") {
+        if (state.weaponId === "dual_xiedi") {
           spawnSlashArc(h.x + h.facing * 85, h.y, h.z + 60, h.facing, 195, "#ffd966", 0.34);
           spawnSlashArc(h.x + h.facing * 85, h.y, h.z + 55, h.facing, 165, "#d946ff", 0.34);
           spawnRingEffect(h.x + h.facing * 75, h.y, 0, "#d946ff", 175);
@@ -1016,10 +1587,177 @@
           spawnSlashArc(h.x + h.facing * 90, h.y, h.z + 60, h.facing, 200, "#5cf2e8", 0.36);
           spawnRingEffect(h.x + h.facing * 85, h.y, 0, "#79f7ee", 195);
           addFloat(h.x, h.y - 155 - h.z, "★ 乾坤八卦・旋風聚煞！", "#84fff5", true);
+        } else if (state.heroId === "wuyong" && (state.weaponId === "shihun" || state.weaponId === "dihen")) {
+          h.musouTickTimer = 0.23;
+          SFX.heavy();
+          const isFire = state.weaponId === "dihen";
+          spawnRingEffect(h.x, h.y, 20 + h.z, isFire ? "#ff4518" : "#ff5233", 295);
+          spawnRingEffect(h.x, h.y, 45 + h.z, "#ffd94d", 220);
+          state.enemies.forEach((e) => {
+            if (e.dead) return;
+            const dx = e.x - h.x, dy = (e.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 300) {
+              if (isFire) applyBurn(e, 6.0);
+              damageEnemy(e, isFire ? 62 : 58, dx >= 0 ? 1 : -1, true);
+            }
+          });
+          if (state.boss && state.boss.active && state.boss.state !== "ko") {
+            const dx = state.boss.x - h.x, dy = (state.boss.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 315) {
+              if (isFire) applyBurn(state.boss, 6.0);
+              damageBoss(74, dx >= 0 ? 1 : -1, true);
+            }
+          }
+        } else if (state.weaponId === "henhun") {
+          h.musouTickTimer = 0.24;
+          SFX.heavy();
+          const cols = ["#38e8ff", "#ffd966", "#ff5c24", "#45f08b", "#b56bff"];
+          spawnRingEffect(h.x + h.facing * 70, h.y, 30 + h.z, cols[Math.floor(Math.random() * cols.length)], 260);
+          const ang = h.facing > 0 ? 0 : Math.PI;
+          state.heroProjectiles.push({
+            x: h.x + h.facing * 45, y: h.y + (Math.random() - 0.5) * 45, z: 58 + h.z,
+            vx: Math.cos(ang) * 760, vy: (Math.random() - 0.5) * 140,
+            ang, kind: "rainbow_beam", color: cols[Math.floor(performance.now() / 100) % cols.length],
+            dmg: 82, life: 0.95, hitSet: new Set()
+          });
+          state.enemies.forEach((e) => {
+            if (e.dead) return;
+            const dx = e.x - h.x, dy = (e.y - h.y) * 1.2;
+            if (Math.hypot(dx, dy) < 290) damageEnemy(e, 58, dx >= 0 ? 1 : -1, true);
+          });
+          if (state.boss && state.boss.active && state.boss.state !== "ko") {
+            const dx = state.boss.x - h.x, dy = (state.boss.y - h.y) * 1.2;
+            if (Math.hypot(dx, dy) < 310) damageBoss(72, dx >= 0 ? 1 : -1, true);
+          }
+        } else if (state.weaponId === "wuwang") {
+          h.musouTickTimer = 0.20;
+          SFX.slash();
+          spawnRingEffect(h.x, h.y, 40 + h.z, "#f266ff", 260);
+          const baseAng = h.facing > 0 ? 0 : Math.PI;
+          [-0.36, 0, 0.36].forEach((off) => {
+            const ang = baseAng + off + (Math.random() - 0.5) * 0.1;
+            state.heroProjectiles.push({
+              x: h.x + h.facing * 26, y: h.y, z: 60 + h.z,
+              vx: Math.cos(ang) * 860, vy: Math.sin(ang) * 620,
+              ang, kind: "rainbow_beam", color: Math.random() < 0.5 ? "#f266ff" : "#ffffff",
+              dmg: 68, life: 0.85, hitSet: new Set()
+            });
+          });
+          state.enemies.forEach((e) => {
+            if (e.dead) return;
+            const dx = e.x - h.x, dy = (e.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 275) damageEnemy(e, 56, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+          });
+          if (state.boss && state.boss.active && state.boss.state !== "ko") {
+            const dx = state.boss.x - h.x, dy = (state.boss.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 295) damageBoss(68, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+          }
+        } else if (state.weaponId === "shiquan") {
+          h.musouTickTimer = 0.22;
+          SFX.psychic();
+          const orbCols = ["#ff4d6d", "#ff9933", "#ffe066", "#45f08b", "#38e8ff", "#a633ff"];
+          spawnRingEffect(h.x, h.y, 30 + h.z, "#a633ff", 290);
+          for (let k = 0; k < 2; k++) {
+            const ang = (performance.now() * 0.012 + k * Math.PI) % (Math.PI * 2);
+            state.heroProjectiles.push({
+              x: h.x, y: h.y, z: 62 + h.z,
+              vx: Math.cos(ang) * 680, vy: Math.sin(ang) * 480,
+              ang, kind: "demon_orb", color: orbCols[Math.floor(Math.random() * orbCols.length)],
+              dmg: 70, life: 1.05, hitSet: new Set()
+            });
+          }
+          state.enemies.forEach((e) => {
+            if (e.dead) return;
+            const dx = e.x - h.x, dy = (e.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 290) {
+              applyBurn(e, 4.5); applySlow(e, 4.0);
+              damageEnemy(e, 58, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+            }
+          });
+          if (state.boss && state.boss.active && state.boss.state !== "ko") {
+            const dx = state.boss.x - h.x, dy = (state.boss.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 310) {
+              applyBurn(state.boss, 4.5); applySlow(state.boss, 4.0);
+              damageBoss(72, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+            }
+          }
+        } else if (state.weaponId === "wusetianjing") {
+          // 豪傑 × 五色天晶必殺：豪傑劍・英雄訣（萬兵五彩狂嵐＋回血）
+          h.musouTickTimer = 0.22;
+          SFX.slash();
+          const cols = ["#ff5252", "#ffd966", "#45f08b", "#38e8ff", "#c952ff"];
+          const col = cols[Math.floor(Math.random() * cols.length)];
+          spawnRingEffect(h.x, h.y, 30 + h.z, col, 295);
+          spawnSlashArc(h.x + (Math.random() < 0.5 ? 60 : -60), h.y, 60 + h.z, Math.random() < 0.5 ? 1 : -1, 230, col, 0.22);
+          state.enemies.forEach((e) => {
+            if (e.dead) return;
+            const dx = e.x - h.x, dy = (e.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 305) {
+              damageEnemy(e, 62, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+            }
+          });
+          if (state.boss && state.boss.active && state.boss.state !== "ko") {
+            const dx = state.boss.x - h.x, dy = (state.boss.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 320) damageBoss(76, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+          }
+          if (h.hp < h.maxHp) h.hp = Math.min(h.maxHp, h.hp + 12);
+        } else if (state.weaponId === "xiehuang") {
+          // 東方問世 × 邪皇必殺：心仁－劍皇訣（漫天金黃劍絲風暴＋雷電減速）
+          h.musouTickTimer = 0.20;
+          SFX.slash();
+          spawnRingEffect(h.x, h.y, 40 + h.z, "#ffe066", 290);
+          for (let k = 0; k < 3; k++) {
+            const ang = (performance.now() * 0.011 + k * (Math.PI * 2 / 3)) % (Math.PI * 2);
+            state.heroProjectiles.push({
+              x: h.x, y: h.y, z: 64 + h.z,
+              vx: Math.cos(ang) * 820, vy: Math.sin(ang) * 580,
+              ang, kind: "rainbow_beam", color: k % 2 === 0 ? "#ffe066" : "#6ef4ff",
+              dmg: 72, life: 0.95, hitSet: new Set()
+            });
+          }
+          state.enemies.forEach((e) => {
+            if (e.dead) return;
+            const dx = e.x - h.x, dy = (e.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 300) {
+              applySlow(e, 5.0);
+              damageEnemy(e, 60, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+            }
+          });
+          if (state.boss && state.boss.active && state.boss.state !== "ko") {
+            const dx = state.boss.x - h.x, dy = (state.boss.y - h.y) * 1.25;
+            if (Math.hypot(dx, dy) < 315) {
+              applySlow(state.boss, 5.0);
+              damageBoss(74, dx >= 0 ? 1 : -1, true, { source: "psychic" });
+            }
+          }
         } else if (state.weaponId === "shihun") {
           spawnSlashArc(h.x + h.facing * 115, h.y, h.z + 60, h.facing, 245, "#b86bff", 0.36);
           spawnRingEffect(h.x + h.facing * 105, h.y, 0, "#45f08b", 205);
           addFloat(h.x, h.y - 155 - h.z, "★ 噬魂三節・狂瀾掃蕩！", "#e0b3ff", true);
+        } else if (state.weaponId === "wuwang") {
+          spawnSlashArc(h.x + h.facing * 95, h.y, h.z + 60, h.facing, 210, "#f266ff", 0.34);
+          spawnRingEffect(h.x + h.facing * 85, h.y, 20, "#ffffff", 180);
+          addFloat(h.x, h.y - 155 - h.z, "★ 無妄・破軍絕鋒！", "#f6b3ff", true);
+        } else if (state.weaponId === "henhun") {
+          spawnSlashArc(h.x + h.facing * 105, h.y, h.z + 60, h.facing, 235, "#ff5c24", 0.36);
+          spawnRingEffect(h.x + h.facing * 95, h.y, 0, "#38e8ff", 200);
+          addFloat(h.x, h.y - 155 - h.z, "★ 恨魂・地脈裂空斬！", "#ffbe66", true);
+        } else if (state.weaponId === "dihen") {
+          spawnSlashArc(h.x + h.facing * 95, h.y, h.z + 60, h.facing, 210, "#ff4518", 0.36);
+          spawnRingEffect(h.x + h.facing * 85, h.y, 10, "#ffd94d", 195);
+          addFloat(h.x, h.y - 155 - h.z, "★ 帝恨・焚城烈焰斬！", "#ff9944", true);
+        } else if (state.weaponId === "shiquan") {
+          spawnSlashArc(h.x + h.facing * 100, h.y, h.z + 60, h.facing, 225, "#c952ff", 0.36);
+          spawnRingEffect(h.x + h.facing * 90, h.y, 15, "#ffe066", 205);
+          addFloat(h.x, h.y - 155 - h.z, "★ 十全魔兵・十魔亂舞！", "#f0a6ff", true);
+        } else if (state.weaponId === "wusetianjing") {
+          spawnSlashArc(h.x + h.facing * 100, h.y, h.z + 60, h.facing, 230, "#45f0ff", 0.36);
+          spawnRingEffect(h.x + h.facing * 90, h.y, 20, "#ffd966", 205);
+          addFloat(h.x, h.y - 155 - h.z, "★ 五色天晶・彩虹貫日！", "#99fff5", true);
+        } else if (state.weaponId === "xiehuang") {
+          spawnSlashArc(h.x + h.facing * 100, h.y, h.z + 60, h.facing, 225, "#6ef4ff", 0.36);
+          spawnRingEffect(h.x + h.facing * 90, h.y, 15, "#ffe066", 205);
+          addFloat(h.x, h.y - 155 - h.z, "★ 邪皇・吞雷裂空斬！", "#ffe680", true);
         } else {
           spawnSlashArc(h.x + h.facing * 85, h.y, h.z + 60, h.facing, 185, "#ffd966", 0.34);
           spawnRingEffect(h.x + h.facing * 70, h.y, 0, "#38e8ff", 160);
@@ -1030,7 +1768,7 @@
         h.stateTimer = 0.36;
         h.comboStep = 0;
         h.comboWindow = 0;
-        if (state.heroId === "xiedi") {
+        if (state.weaponId === "dual_xiedi") {
           SFX.psychic();
           spawnSlashArc(h.x + h.facing * 72, h.y, h.z + 58, h.facing, 155, "#d946ff", 0.28);
           spawnRingEffect(h.x + h.facing * 72, h.y, 40, "#ff3b6b", 125);
@@ -1048,6 +1786,28 @@
           SFX.heavy();
           spawnSlashArc(h.x + h.facing * 105, h.y, h.z + 58, h.facing, 210, "#b86bff", 0.30);
           spawnRingEffect(h.x + h.facing * 95, h.y, 10, "#45f08b", 135);
+        } else if (state.weaponId === "wuwang") {
+          SFX.heavy();
+          spawnSlashArc(h.x + h.facing * 82, h.y, h.z + 58, h.facing, 175, "#f266ff", 0.28);
+        } else if (state.weaponId === "henhun") {
+          SFX.heavy();
+          spawnSlashArc(h.x + h.facing * 95, h.y, h.z + 58, h.facing, 200, "#ff5c24", 0.30);
+        } else if (state.weaponId === "dihen") {
+          SFX.heavy();
+          spawnSlashArc(h.x + h.facing * 84, h.y, h.z + 58, h.facing, 180, "#ff4518", 0.30);
+          spawnRingEffect(h.x + h.facing * 80, h.y, 15, "#ff8822", 140);
+        } else if (state.weaponId === "shiquan") {
+          SFX.psychic();
+          spawnSlashArc(h.x + h.facing * 88, h.y, h.z + 58, h.facing, 188, "#c952ff", 0.30);
+          spawnRingEffect(h.x + h.facing * 82, h.y, 20, "#ffd966", 145);
+        } else if (state.weaponId === "wusetianjing") {
+          SFX.heavy();
+          spawnSlashArc(h.x + h.facing * 88, h.y, h.z + 58, h.facing, 190, "#ff8ce6", 0.28);
+          spawnRingEffect(h.x + h.facing * 82, h.y, 15, "#45f0ff", 145);
+        } else if (state.weaponId === "xiehuang") {
+          SFX.heavy();
+          spawnSlashArc(h.x + h.facing * 88, h.y, h.z + 58, h.facing, 190, "#6ef4ff", 0.28);
+          spawnRingEffect(h.x + h.facing * 82, h.y, 15, "#ffe066", 150);
         } else {
           SFX.heavy();
           spawnSlashArc(h.x + h.facing * 70, h.y, h.z + 55, h.facing, 148, "#ff9f43", 0.26);
@@ -1109,7 +1869,7 @@
     SFX.musou();
     triggerShake(0.45, 13);
 
-    if (state.heroId === "xiedi") {
+    if (state.weaponId === "dual_xiedi") {
       if (mType === 1) {
         // 紛紛擾擾斷風雲（星宿劫主導：全場放射千刀萬劍＋時滯減速）
         h.vz = 260;
@@ -1136,6 +1896,35 @@
       showBanner("十方俱滅・十方奇招！", "乾坤巽風捲起多道青藍龍捲風 — 15 秒聚怪連擊並甩出旋轉十方俱滅！", 2.6);
       spawnRingEffect(h.x, h.y, 20, "#5cf2e8", 290);
       spawnRingEffect(h.x, h.y, 40, "#c8a2ff", 220);
+    } else if (state.heroId === "wuyong" && (state.weaponId === "shihun" || state.weaponId === "dihen")) {
+      const fireTag = state.weaponId === "dihen" ? "烈焰灼燒全場並以" : "";
+      showBanner("武勇・一人之下！", `巔峰絕戰領悟之威 — 15 秒${fireTag}紅金巨神震波壓制全場！`, 2.6);
+      spawnRingEffect(h.x, h.y, 20, "#ff4518", 300);
+      spawnRingEffect(h.x, h.y, 45, "#ffd94d", 240);
+    } else if (state.weaponId === "henhun") {
+      showBanner("超神兵恨魂・地脈・力限！", "地脈流水勁力急劇運轉 — 15 秒七彩地脈渦流巨鑽貫穿敵陣！", 2.6);
+      spawnRingEffect(h.x, h.y, 20, "#38e8ff", 295);
+      spawnRingEffect(h.x, h.y, 35, "#ff7b24", 245);
+      spawnRingEffect(h.x, h.y, 50, "#45f08b", 200);
+    } else if (state.weaponId === "wuwang") {
+      showBanner("南宮鐵心・鋒芒傲世！", "無妄魔劍鋒芒畢露 — 15 秒紫白放射劍芒無視格擋全場貫穿！", 2.6);
+      spawnRingEffect(h.x, h.y, 30, "#f266ff", 290);
+      spawnRingEffect(h.x, h.y, 45, "#ffffff", 230);
+    } else if (state.weaponId === "shiquan") {
+      showBanner("十全魔兵・魔無神！", "十顆魔珠齊鳴 — 15 秒黑紫魔氣與十彩魔珠轟炸施加全異常狀態！", 2.6);
+      spawnRingEffect(h.x, h.y, 25, "#a633ff", 300);
+      spawnRingEffect(h.x, h.y, 45, "#ffd966", 240);
+    } else if (state.weaponId === "wusetianjing") {
+      h.vz = 220;
+      showBanner("豪傑劍・英雄訣！", "萬兵之氣匯聚旋風 — 15 秒五色天晶彩虹劍氣全場狂斬並回復 HP！", 2.6);
+      spawnRingEffect(h.x, h.y, 25, "#45f08b", 300);
+      spawnRingEffect(h.x, h.y, 45, "#ffe066", 250);
+      spawnRingEffect(h.x, h.y, 65, "#38e8ff", 200);
+    } else if (state.weaponId === "xiehuang") {
+      h.vz = 250;
+      showBanner("心仁－劍皇訣！", "心劍第七訣合妖兵邪皇 — 15 秒漫天金黃劍絲風暴與雷電貫穿全場！", 2.6);
+      spawnRingEffect(h.x, h.y, 35, "#ffe066", 310);
+      spawnRingEffect(h.x, h.y, 55, "#6ef4ff", 240);
     } else if (state.weaponId === "shihun") {
       showBanner("大羅剎宗・三界滅絕！", "天・地・人三界之力灌入噬魂 — 15 秒七彩滅絕光波貫穿全場！", 2.6);
       spawnRingEffect(h.x, h.y, 20, "#ffe066", 300);
@@ -1167,7 +1956,7 @@
     const el = $("combo-hint");
     if (!state.hero) return;
     if (state.hero.musouActiveTimer > 0) {
-      if (state.heroId === "xiedi") {
+      if (state.weaponId === "dual_xiedi") {
         el.textContent = state.hero.musouType === 1
           ? "✦ 紛紛擾擾斷風雲・時滯劍暴連擊中 ✦"
           : "✦ 蕭蕭殺殺滅紅塵・御兵精神連射中 ✦";
@@ -1177,6 +1966,18 @@
         el.textContent = "🔥 至尊功・純陰玄氣×烈陽剛氣狂斬吸血中 ❄";
       } else if (state.weaponId === "shifang") {
         el.textContent = "🌪 十方奇招・八卦龍捲風暴＋旋轉飛輪中 ☯";
+      } else if (state.heroId === "wuyong" && (state.weaponId === "shihun" || state.weaponId === "dihen")) {
+        el.textContent = "💥 一人之下・紅金巨神震波壓制全場中 💥";
+      } else if (state.weaponId === "henhun") {
+        el.textContent = "🌀 地脈・力限・七彩渦流巨鑽貫穿中 🌀";
+      } else if (state.weaponId === "wuwang") {
+        el.textContent = "✦ 鋒芒傲世・紫白放射劍芒無視格擋連斬中 ✦";
+      } else if (state.weaponId === "shiquan") {
+        el.textContent = "🔮 魔無神・十全魔珠全異能轟炸中 🔮";
+      } else if (state.weaponId === "wusetianjing") {
+        el.textContent = "💎 豪傑劍・英雄訣・萬兵五彩狂嵐中 💎";
+      } else if (state.weaponId === "xiehuang") {
+        el.textContent = "⚡ 心仁－劍皇訣・漫天金絲雷暴貫穿中 ⚡";
       } else if (state.weaponId === "shihun") {
         el.textContent = "🌈 三界滅絕・七彩滅絕光波全場貫穿中 🌈";
       } else {
@@ -1191,7 +1992,7 @@
     } else if (state.hero.comboWindow > 0 && state.hero.comboStep >= 2) {
       el.textContent = "連技：輕 → 輕 →【按重攻擊爆發！】";
       el.style.color = "#ffe066";
-    } else if (state.heroId === "xiedi") {
+    } else if (state.weaponId === "dual_xiedi") {
       el.textContent = "輕(星宿劫減速) / 重(疚瘋精神攻擊) / 輕輕重連技";
       el.style.color = "#e6b8ff";
     } else if (state.weaponId === "shennong") {
@@ -1206,6 +2007,24 @@
     } else if (state.weaponId === "shihun") {
       el.textContent = "噬魂：重攻／連技展開三節棍超長距＋快吸無雙";
       el.style.color = "#dfb8ff";
+    } else if (state.weaponId === "wuwang") {
+      el.textContent = "無妄：極速無視格擋高暴擊 ｜ 連技：輕 → 輕 → 重";
+      el.style.color = "#f6b3ff";
+    } else if (state.weaponId === "henhun") {
+      el.textContent = "恨魂：超大範圍巨鐮破防 ｜ 連技：輕 → 輕 → 重";
+      el.style.color = "#ffbe76";
+    } else if (state.weaponId === "dihen") {
+      el.textContent = "帝恨：全攻擊附帶🔥火燒灼燒扣血 ｜ 連技：輕 → 輕 → 重";
+      el.style.color = "#ff9966";
+    } else if (state.weaponId === "shiquan") {
+      el.textContent = "十全魔兵：十珠全異能（毒／緩／燒／瘋） ｜ 連技：輕 → 輕 → 重";
+      el.style.color = "#e6b8ff";
+    } else if (state.weaponId === "wusetianjing") {
+      el.textContent = "五色天晶：五彩破防＋隨機緩／燒／回血 ｜ 連技：輕 → 輕 → 重";
+      el.style.color = "#99fff5";
+    } else if (state.weaponId === "xiehuang") {
+      el.textContent = "邪皇：吸雷吞電減速＋破防雷擊 ｜ 連技：輕 → 輕 → 重";
+      el.style.color = "#ffe680";
     } else {
       el.textContent = "連技：輕 → 輕 → 重";
       el.style.color = "#a9efff";
@@ -1218,6 +2037,16 @@
     target.poisonTimer = Math.max(target.poisonTimer || 0, dur);
     if (!target.poisonTick) target.poisonTick = 0.6;
     if (!was) addFloat(target.x, target.y - 130, "☠ 劇毒！", "#7dff66");
+  }
+
+  function applyBurn(target, dur = 5.0) {
+    const was = target.burnTimer > 0;
+    target.burnTimer = Math.max(target.burnTimer || 0, dur);
+    if (!target.burnTick) target.burnTick = 0.55;
+    if (!was) {
+      spawnRingEffect(target.x, target.y, 25, "#ff5c1a", 95);
+      addFloat(target.x, target.y - 136, "🔥 帝恨灼燒！", "#ff8833");
+    }
   }
 
   function applySlow(target, dur = 5.0) {
@@ -1252,8 +2081,8 @@
         h.hp = Math.min(h.maxHp, h.hp + healAmt);
         if (healAmt >= 18) addFloat(h.x, h.y - 110 - h.z, `+${healAmt} HP`, "#6effaa");
       }
-    } else if (state.heroId === "xiedi") {
-      // 玄天邪帝：輕攻=星宿劫減速、重攻=疚瘋精神攻擊、連技=雙效齊發
+    } else if (state.weaponId === "dual_xiedi") {
+      // 雙持星宿劫＋疚瘋：輕攻=星宿劫減速、重攻=疚瘋精神攻擊、連技=雙效齊發
       if (attackKind === "light") {
         applySlow(target, 5.0);
       } else if (attackKind === "heavy") {
@@ -1281,6 +2110,23 @@
         const gain = attackKind === "combo" ? 11 : (attackKind === "heavy" ? 7 : 3.5);
         h.musou = Math.min(h.maxMusou, h.musou + gain);
       }
+    } else if (state.weaponId === "dihen") {
+      applyBurn(target, attackKind === "combo" ? 6.5 : 5.0);
+    } else if (state.weaponId === "shiquan") {
+      const r = Math.random();
+      if (attackKind === "combo") {
+        applyBurn(target, 5.0); applySlow(target, 4.5); applyPsychic(target, 4.0);
+      } else if (r < 0.28) applyBurn(target, 5.0);
+      else if (r < 0.56) applyPoison(target, 5.0);
+      else if (r < 0.80) applySlow(target, 4.5);
+      else applyPsychic(target, 4.0);
+    } else if (state.weaponId === "wusetianjing") {
+      const r = Math.random();
+      if (r < 0.35) applySlow(target, 4.2);
+      else if (r < 0.70) applyBurn(target, 4.2);
+      else if (h.hp < h.maxHp) h.hp = Math.min(h.maxHp, h.hp + 20);
+    } else if (state.weaponId === "xiehuang") {
+      applySlow(target, attackKind === "combo" ? 5.5 : 4.2);
     }
   }
 
@@ -1540,7 +2386,7 @@
       }
 
       if (h.musouTickTimer <= 0) {
-        if (state.heroId === "xiedi" && h.musouType === 1) {
+        if (state.weaponId === "dual_xiedi" && h.musouType === 1) {
           // 玄天邪帝必殺 1：紛紛擾擾斷風雲（放射千刀萬劍風暴＋全面星宿劫減速）
           h.musouTickTimer = 0.24;
           SFX.slash();
@@ -1561,7 +2407,7 @@
               damageBoss(64, dx >= 0 ? 1 : -1, true);
             }
           }
-        } else if (state.heroId === "xiedi" && h.musouType === 2) {
+        } else if (state.weaponId === "dual_xiedi" && h.musouType === 2) {
           // 玄天邪帝必殺 2：蕭蕭殺殺滅紅塵（以氣御兵高速飛射星宿劫金劍＆疚瘋赤刃＋精神攻擊）
           h.musouTickTimer = 0.20;
           SFX.psychic();
@@ -1781,18 +2627,22 @@
     const isCombo = attackKind === "combo";
     const isHeavy = attackKind === "heavy" || isCombo;
     const isShihunWhip = state.weaponId === "shihun" && isHeavy;
-    const rangeX = isShihunWhip ? (isCombo ? 305 : 255) : (isCombo ? 220 : (isHeavy ? 175 : 145));
-    const rangeY = isShihunWhip ? (isCombo ? 148 : 118) : (isCombo ? 122 : 90);
+    const isHenhunWide = state.weaponId === "henhun";
+    const rangeX = isShihunWhip ? (isCombo ? 305 : 255)
+      : (isHenhunWide ? (isCombo ? 265 : (isHeavy ? 215 : 175)) : (isCombo ? 220 : (isHeavy ? 175 : 145)));
+    const rangeY = isShihunWhip ? (isCombo ? 148 : 118)
+      : (isHenhunWide ? (isCombo ? 138 : 108) : (isCombo ? 122 : 90));
     const baseDmg = isCombo ? 150 : (isHeavy ? 90 : 44);
-    const isHupoCrit = state.weaponId === "hupo" && Math.random() < 0.30;
+    const isCrit = (state.weaponId === "hupo" || state.weaponId === "wuwang") && Math.random() < 0.32;
     let dmg = state.heroId === "xiedi" ? Math.round(baseDmg * 1.08)
-      : (state.heroId === "luocha" ? Math.round(baseDmg * 1.12)
-      : (state.heroId === "yanwang" ? Math.round(baseDmg * 1.06) : baseDmg));
-    if (isHupoCrit) {
+      : (state.heroId === "luocha" || state.heroId === "wuyong" ? Math.round(baseDmg * 1.12)
+      : (state.heroId === "taiping" ? Math.round(baseDmg * 1.10)
+      : (state.heroId === "yanwang" || state.heroId === "tiexin" ? Math.round(baseDmg * 1.06) : baseDmg)));
+    if (isCrit) {
       dmg = Math.round(dmg * 1.45);
-      addFloat(h.x + h.facing * 65, h.y - 135 - h.z, "💥 虎魄暴擊！", "#ffbe55", true);
+      addFloat(h.x + h.facing * 65, h.y - 135 - h.z, state.weaponId === "wuwang" ? "✦ 無妄破防暴擊！" : "💥 虎魄暴擊！", state.weaponId === "wuwang" ? "#f6b3ff" : "#ffbe55", true);
     }
-    const srcOpt = (state.heroId === "xiedi" && isHeavy) ? { source: "psychic" } : {};
+    const srcOpt = ((state.weaponId === "dual_xiedi" && isHeavy) || state.weaponId === "wuwang" || state.weaponId === "shiquan" || state.weaponId === "wusetianjing" || state.weaponId === "xiehuang") ? { source: "psychic" } : {};
 
     state.enemies.forEach((e) => {
       if (e.dead || h.attackHitSet.has(e.id)) return;
@@ -1866,6 +2716,16 @@
         if (e.poisonTick <= 0) {
           e.poisonTick = 0.65;
           damageEnemy(e, 20, 0, false, { isDot: true, source: "poison" });
+          if (e.dead) return;
+        }
+      }
+      // 1.5) 帝恨／十全魔兵「🔥火燒灼燒」持續扣血
+      if (e.burnTimer > 0) {
+        e.burnTimer -= dt;
+        e.burnTick -= dt;
+        if (e.burnTick <= 0) {
+          e.burnTick = 0.55;
+          damageEnemy(e, 24, 0, false, { isDot: true, source: "burn" });
           if (e.dead) return;
         }
       }
@@ -1992,6 +2852,16 @@
         if (b.state === "ko") return;
       }
     }
+    // 1.5) 帝恨／十全魔兵「🔥火燒灼燒」持續傷害
+    if (b.burnTimer > 0) {
+      b.burnTimer -= dt;
+      b.burnTick -= dt;
+      if (b.burnTick <= 0) {
+        b.burnTick = 0.6;
+        damageBoss(40, 0, false, { isDot: true, source: "burn" });
+        if (b.state === "ko") return;
+      }
+    }
 
     // 2) 星宿劫時滯減速（對 Boss 移速與攻速減慢 48%）
     let speedMult = 1.0;
@@ -2113,6 +2983,8 @@
           else if (p.kind === "shifang") {
             e.x += (p.x - e.x) * 0.25;
             e.y += (p.y - e.y) * 0.25;
+          } else if (p.kind === "demon_orb") {
+            applyBurn(e, 4.0); applyPoison(e, 4.0);
           }
           damageEnemy(e, p.dmg, p.vx >= 0 ? 1 : -1, p.kind === "rainbow_beam", { source: p.kind === "jiufeng" ? "psychic" : "" });
         }
@@ -2396,27 +3268,28 @@
     if (state.heroId === "xiedi") return "xiedi_";
     if (state.heroId === "yanwang") return state.weaponId === "shifang" ? "yanwang_sf_" : "yanwang_hp_";
     if (state.heroId === "luocha") return "luocha_";
+    if (state.heroId === "tiexin") return "tiexin_";
+    if (state.heroId === "haojie") return "haojie_";
+    if (state.heroId === "wenshi") return "wenshi_";
+    if (state.heroId === "wuyong") {
+      return state.weaponId === "henhun" ? "wuyong_hh_" : (state.weaponId === "dihen" ? "wuyong_dh_" : "wuyong_sh_");
+    }
+    if (state.heroId === "taiping") {
+      return state.weaponId === "dual_xiedi" ? "taiping_dual_" : (state.weaponId === "shiquan" ? "taiping_sq_" : "taiping_tj_");
+    }
     return state.weaponId === "shennong" ? "hero_sn_" : "hero_";
   }
 
   function getHeroSpriteKey(h) {
-    if (state.heroId === "xiedi") {
-      if (h.state === "ko") return "xiedi_ko";
-      if (h.state === "hurt") return "xiedi_hurt";
-      if (h.musouActiveTimer > 0 && h.musouType === 1 && h.state === "musou") return "xiedi_musou1";
-      if (h.musouActiveTimer > 0 && h.musouType === 2 && h.state === "musou2") return "xiedi_musou2";
-      if (h.state === "combo") return "xiedi_musou2";
-      if (h.state === "heavy") return "xiedi_heavy";
-      if (h.state === "light") return "xiedi_light";
-      if (h.guarding || h.state === "guard") return "xiedi_guard";
-      if (h.z > 8) return "xiedi_jump";
-      if (h.state === "run") return "xiedi_run";
-      return "xiedi_idle";
-    }
     const pfx = getHeroSpritePrefix();
-    const baseHero = state.heroId === "yanwang" ? "yanwang_" : (state.heroId === "luocha" ? "luocha_" : "hero_");
+    const baseHero = state.heroId === "wentian" ? "hero_" : `${state.heroId}_`;
     if (h.state === "ko") return baseHero + "ko";
     if (h.state === "hurt") return baseHero + "hurt";
+    if (state.weaponId === "dual_xiedi") {
+      if (h.musouActiveTimer > 0 && h.musouType === 1 && h.state === "musou") return pfx + "musou1";
+      if (h.musouActiveTimer > 0 && h.musouType === 2 && h.state === "musou2") return pfx + "musou2";
+      if (h.state === "combo") return pfx + "musou2";
+    }
     if (h.state === "musou") return pfx + "musou";
     if (h.state === "combo") return pfx + "combo";
     if (h.state === "heavy") return pfx + "heavy";
@@ -2602,6 +3475,19 @@
       }
       ctx.restore();
     }
+    // 帝恨／十全魔兵：🔥火燒灼燒烈焰粒子
+    if (target.burnTimer > 0) {
+      ctx.save();
+      for (let i = 0; i < 4; i++) {
+        const fx = p.sx + Math.sin(t * 3.1 + i * 1.7) * 26 * p.scale;
+        const fy = p.sy - ((t * 48 + i * 24) % 95) * p.scale;
+        ctx.fillStyle = i % 2 === 0 ? "rgba(255, 110, 28, 0.85)" : "rgba(255, 224, 72, 0.82)";
+        ctx.beginPath();
+        ctx.arc(fx, fy, (4.5 - (i % 2)) * p.scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
     // 疚瘋：精神錯亂紫紅波紋
     if (target.psychicTimer > 0) {
       ctx.save();
@@ -2618,6 +3504,7 @@
   function buildStatusBadges(target) {
     let s = "";
     if (target.poisonTimer > 0) s += " ☠毒";
+    if (target.burnTimer > 0) s += " 🔥燒";
     if (target.slowTimer > 0) s += " ⏳緩";
     if (target.psychicTimer > 0) s += " 🌀瘋";
     return s;
@@ -2735,6 +3622,22 @@
       const p = worldToScreen(pr.x, pr.y, pr.z);
       ctx.save();
       ctx.translate(p.sx, p.sy);
+      if (pr.kind === "demon_orb") {
+        const col = pr.color || "#c952ff";
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 18;
+        const r = 15 * p.scale;
+        const g = ctx.createRadialGradient(0, 0, 2, 0, 0, r);
+        g.addColorStop(0, "#ffffff");
+        g.addColorStop(0.5, col);
+        g.addColorStop(1, "rgba(20,0,40,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
       if (pr.kind === "rainbow_beam") {
         ctx.rotate(pr.ang);
         const col = pr.color || "#38e8ff";
@@ -2910,7 +3813,7 @@
   // ================= 15. HUD 更新 =================
   function configureBattleHUDForLoadout() {
     const meta = HERO_META[state.heroId] || HERO_META.wentian;
-    const isXiedi = state.heroId === "xiedi";
+    const isDual = state.weaponId === "dual_xiedi";
     const isSN = state.weaponId === "shennong";
 
     $("hud-hero-avatar").src = meta.portrait;
@@ -2918,32 +3821,31 @@
 
     const wLbl = $("hud-weapon-label");
     wLbl.className = "weapon-label";
-    if (isXiedi) {
-      wLbl.textContent = "星宿劫＋疚瘋";
-      wLbl.classList.add("purple");
-    } else if (isSN) {
-      wLbl.textContent = "神農尺";
-      wLbl.classList.add("green");
-    } else if (state.weaponId === "hupo") {
-      wLbl.textContent = "虎魄";
-      wLbl.classList.add("orange");
-    } else if (state.weaponId === "shifang") {
-      wLbl.textContent = "十方俱滅";
-      wLbl.classList.add("teal");
-    } else if (state.weaponId === "shihun") {
-      wLbl.textContent = "噬魂";
-      wLbl.classList.add("violet");
-    } else {
-      wLbl.textContent = "天晶";
-    }
+    const wMap = {
+      tianjing: ["天晶", ""],
+      shennong: ["神農尺", "green"],
+      dual_xiedi: ["星宿劫＋疚瘋", "purple"],
+      hupo: ["虎魄", "orange"],
+      shifang: ["十方俱滅", "teal"],
+      shihun: ["噬魂", "violet"],
+      wuwang: ["無妄", "magenta"],
+      henhun: ["恨魂", "crimson"],
+      dihen: ["帝恨", "orange"],
+      shiquan: ["十全魔兵", "purple"],
+      wusetianjing: ["五色天晶", "rainbow"],
+      xiehuang: ["邪皇", "thunder"]
+    };
+    const [wText, wCls] = wMap[state.weaponId] || ["天晶", ""];
+    wLbl.textContent = wText;
+    if (wCls) wLbl.classList.add(wCls);
 
     $("btn-shennong-heal").classList.toggle("hidden", !isSN);
 
     const bM1 = $("btn-musou");
     const bM2 = $("btn-musou2");
-    bM1.classList.remove("shennong-theme", "xiedi-theme", "hupo-theme", "shifang-theme", "luocha-theme");
+    bM1.classList.remove("shennong-theme", "xiedi-theme", "hupo-theme", "shifang-theme", "luocha-theme", "wuwang-theme", "wuyong-theme", "henhun-theme", "shiquan-theme", "wusetianjing-theme", "xiehuang-theme");
 
-    if (isXiedi) {
+    if (isDual) {
       bM1.classList.add("xiedi-theme");
       $("musou1-icon").textContent = "⚔";
       $("musou1-lbl").textContent = "斷風雲";
@@ -2971,6 +3873,48 @@
       bM2.classList.add("hidden");
       $("light-lbl").textContent = "八卦擊";
       $("heavy-lbl").textContent = "旋風聚怪";
+    } else if (state.weaponId === "wuwang") {
+      bM1.classList.add("wuwang-theme");
+      $("musou1-icon").textContent = "✦";
+      $("musou1-lbl").textContent = "鋒芒傲世";
+      bM2.classList.add("hidden");
+      $("light-lbl").textContent = "無妄快斬";
+      $("heavy-lbl").textContent = "破防重刺";
+    } else if (state.heroId === "wuyong" && (state.weaponId === "shihun" || state.weaponId === "dihen")) {
+      bM1.classList.add("wuyong-theme");
+      $("musou1-icon").textContent = "💥";
+      $("musou1-lbl").textContent = "一人之下";
+      bM2.classList.add("hidden");
+      $("light-lbl").textContent = state.weaponId === "dihen" ? "帝恨火斬" : "長棍掃";
+      $("heavy-lbl").textContent = state.weaponId === "dihen" ? "烈焰重劈" : "三節甩擊";
+    } else if (state.weaponId === "henhun") {
+      bM1.classList.add("henhun-theme");
+      $("musou1-icon").textContent = "🌀";
+      $("musou1-lbl").textContent = "地脈力限";
+      bM2.classList.add("hidden");
+      $("light-lbl").textContent = "巨鐮橫掃";
+      $("heavy-lbl").textContent = "恨魂重劈";
+    } else if (state.weaponId === "shiquan") {
+      bM1.classList.add("shiquan-theme");
+      $("musou1-icon").textContent = "🔮";
+      $("musou1-lbl").textContent = "魔無神";
+      bM2.classList.add("hidden");
+      $("light-lbl").textContent = "魔兵連斬";
+      $("heavy-lbl").textContent = "十珠重轟";
+    } else if (state.weaponId === "wusetianjing") {
+      bM1.classList.add("wusetianjing-theme");
+      $("musou1-icon").textContent = "💎";
+      $("musou1-lbl").textContent = "英雄訣";
+      bM2.classList.add("hidden");
+      $("light-lbl").textContent = "五色快斬";
+      $("heavy-lbl").textContent = "彩晶破防";
+    } else if (state.weaponId === "xiehuang") {
+      bM1.classList.add("xiehuang-theme");
+      $("musou1-icon").textContent = "⚡";
+      $("musou1-lbl").textContent = "劍皇訣";
+      bM2.classList.add("hidden");
+      $("light-lbl").textContent = "邪皇雷斬";
+      $("heavy-lbl").textContent = "吞電重劈";
     } else if (state.weaponId === "shihun") {
       bM1.classList.add("luocha-theme");
       $("musou1-icon").textContent = "🌈";
@@ -2980,7 +3924,7 @@
       $("heavy-lbl").textContent = "三節甩擊";
     } else {
       $("musou1-icon").textContent = "⚡";
-      $("musou1-lbl").textContent = "天晶劍訣";
+      $("musou1-lbl").textContent = state.heroId === "taiping" ? "光耀眾生" : "天晶劍訣";
       bM2.classList.add("hidden");
       $("light-lbl").textContent = "輕攻擊";
       $("heavy-lbl").textContent = "重攻擊";
@@ -2999,12 +3943,18 @@
       : (h.musou / h.maxMusou) * 100;
     $("hero-musou-fill").style.width = `${musouPct}%`;
 
-    const activeName = state.heroId === "xiedi"
+    const activeName = state.weaponId === "dual_xiedi"
       ? (h.musouType === 1 ? "斷風雲" : "滅紅塵")
       : (state.weaponId === "shennong" ? "逍遙無極"
       : (state.weaponId === "hupo" ? "至尊功"
       : (state.weaponId === "shifang" ? "十方奇招"
-      : (state.weaponId === "shihun" ? "三界滅絕" : "天晶劍訣"))));
+      : (state.weaponId === "wuwang" ? "鋒芒傲世"
+      : (state.heroId === "wuyong" && (state.weaponId === "shihun" || state.weaponId === "dihen") ? "一人之下"
+      : (state.weaponId === "henhun" ? "地脈・力限"
+      : (state.weaponId === "shiquan" ? "魔無神"
+      : (state.weaponId === "wusetianjing" ? "英雄訣"
+      : (state.weaponId === "xiehuang" ? "劍皇訣"
+      : (state.weaponId === "shihun" ? "三界滅絕" : "光耀眾生"))))))))));
     $("hero-musou-text").textContent = h.musouActiveTimer > 0
       ? `${activeName} ${h.musouActiveTimer.toFixed(1)}s`
       : `無雙 ${Math.floor(musouPct)}%`;
@@ -3124,7 +4074,7 @@
     else rank = "C";
     $("res-rank").textContent = rank;
 
-    const nextMap = { senluo: "baihuo", baihuo: "manhuang" };
+    const nextMap = { senluo: "baihuo", baihuo: "manhuang", manhuang: "tiandimeng", tiandimeng: "yaomeng", yaomeng: "tianbigao" };
     const nextId = victory ? nextMap[state.stageId] : null;
     const nextBtn = $("btn-next-stage");
     if (nextId && STAGE_CONFIGS[nextId]) {
@@ -3246,31 +4196,17 @@
     rotateDismissed = true;
     $("rotate-overlay").classList.add("hidden");
   });
-  $("btn-start-new").addEventListener("click", () => { SFX.unlock(); updateSelectionUI(); switchScreen("select"); });
+  $("btn-start-new").addEventListener("click", () => { SFX.unlock(); updateSelectionUI(); switchScreen("hero"); });
   $("btn-load-save").addEventListener("click", () => {
     const saved = getSavedProgress();
     if (saved) startBattle(saved);
   });
 
-  // 選角與選神兵卡片互動
-  ["wentian", "xiedi", "yanwang", "luocha"].forEach((hid) => {
-    const el = $(`card-hero-${hid}`);
-    if (el) el.addEventListener("click", () => { selection.heroId = hid; updateSelectionUI(); });
-  });
-  ["tianjing", "shennong", "hupo", "shifang"].forEach((wid) => {
-    const el = $(`card-wpn-${wid}`);
-    if (el) el.addEventListener("click", () => { selection.weaponId = wid; updateSelectionUI(); });
-  });
-
-  // 選關卡卡片互動
-  ["senluo", "baihuo", "manhuang"].forEach((sid) => {
-    const el = $(`card-stage-${sid}`);
-    if (el) el.addEventListener("click", () => { selection.stageId = sid; updateSelectionUI(); });
-  });
-
   $("btn-back-title").addEventListener("click", () => switchScreen("title"));
-  $("btn-to-stage").addEventListener("click", () => { updateSelectionUI(); switchScreen("stage"); });
-  $("btn-back-select").addEventListener("click", () => switchScreen("select"));
+  $("btn-to-weapon").addEventListener("click", () => { renderWeaponStepUI(); switchScreen("weapon"); });
+  $("btn-back-hero").addEventListener("click", () => { renderHeroStepUI(); switchScreen("hero"); });
+  $("btn-to-stage").addEventListener("click", () => { renderStageStepUI(); switchScreen("stage"); });
+  $("btn-back-weapon").addEventListener("click", () => { renderWeaponStepUI(); switchScreen("weapon"); });
   $("btn-launch-battle").addEventListener("click", () => startBattle(null));
 
   $("btn-pause").addEventListener("click", () => togglePause(true));
@@ -3280,7 +4216,8 @@
   $("btn-quit-title").addEventListener("click", stopBattle);
   $("btn-play-again").addEventListener("click", () => startBattle(null));
   $("btn-next-stage").addEventListener("click", () => {
-    selection.stageId = state.stageId === "senluo" ? "baihuo" : "manhuang";
+    const nMap = { senluo: "baihuo", baihuo: "manhuang", manhuang: "tiandimeng", tiandimeng: "yaomeng", yaomeng: "tianbigao" };
+    selection.stageId = nMap[state.stageId] || "senluo";
     startBattle(null);
   });
   $("btn-result-title").addEventListener("click", stopBattle);
